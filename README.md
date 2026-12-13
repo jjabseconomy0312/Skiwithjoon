@@ -4,7 +4,7 @@
 **오늘 날씨 · 오늘 설질 신호등 ‖ 7일 설질 주간**을 좌우로 나란히 두고, 그 아래에 요가 시간표 · 식당 · **슬로프·정설 시간** · 셔틀 시간표를 담았습니다.
 피클 앱 안의 미니앱(`mini-apps/ski-season`)을 **서버 없이 열리는 웹판**으로 옮긴 것입니다.
 
-- 주소: <https://jjabseconomy0312.github.io/ski-season/>
+- 주소: <https://jjabseconomy0312.github.io/Skiwithjoon/>
 - 폰에서 위 주소를 열고 **홈 화면에 추가**하면 앱처럼 전체 화면으로 열립니다.
 
 ## 파일
