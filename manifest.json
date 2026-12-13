@@ -1,0 +1,32 @@
+{
+  "name": "스키 시즌 — 휘닉스 평창",
+  "short_name": "스키 시즌",
+  "description": "휘닉스 평창 스키 시즌 — 오늘 날씨, 습구온도 설질 지수와 7일 전망, 요가·식당·셔틀 시간표.",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#EEF4FA",
+  "theme_color": "#0C2537",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

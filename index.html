@@ -1,0 +1,865 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0B2033">
+<title>스키 시즌</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="휘닉스 평창 스키 시즌 — 오늘 날씨와 습구온도 설질 지수, 7일 전망, 요가·식당·셔틀 시간표">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="스키 시즌">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>
+  :root{
+    --bg:#EEF4FA;
+    --bg2:#DCE9F6;
+    --card:#FFFFFF;
+    --card2:#F4F9FE;
+    --ink:#0B2133;
+    --ink2:#53708B;
+    --ink3:#8AA3B8;
+    --line:#DCE7F1;
+    --line2:#EAF2F9;
+    --accent:#0E7FB8;
+    --accent2:#E4F2FB;
+    --good:#0E9E62;
+    --ok:#D69B00;
+    --warn:#DE452C;
+    --board:#0C2537;
+    --board2:#123C58;
+    --shadow:0 1px 2px rgba(11,33,51,.05),0 14px 30px -24px rgba(11,33,51,.55);
+    --ff:"Pretendard",-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+    --fh:"Black Han Sans","Jua",var(--ff);
+    --fn:"Barlow Condensed","JetBrains Mono",ui-monospace,monospace;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#07131F;
+      --bg2:#0B2030;
+      --card:#0E1F2E;
+      --card2:#13293B;
+      --ink:#E9F2FA;
+      --ink2:#9CB4C9;
+      --ink3:#748DA2;
+      --line:#1C3448;
+      --line2:#172C3E;
+      --accent:#54C0EF;
+      --accent2:#123145;
+      --good:#35D392;
+      --ok:#F2BC2A;
+      --warn:#FF7A5C;
+      --board:#091B29;
+      --board2:#0F3550;
+      --shadow:0 1px 2px rgba(0,0,0,.4),0 14px 30px -24px rgba(0,0,0,.95);
+    }
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0}
+  body{
+    font-family:var(--ff);
+    background:radial-gradient(120% 40% at 50% -5%, var(--bg2), transparent 64%), var(--bg);
+    color:var(--ink);
+    font-size:15px;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    letter-spacing:-.003em;
+    padding-bottom:calc(30px + env(safe-area-inset-bottom));
+  }
+  .wrap{max-width:520px;margin:0 auto;padding:0 18px}
+
+  /* ── head ─────────────────────────────── */
+  .hd{
+    display:flex;align-items:center;gap:12px;
+    padding:calc(env(safe-area-inset-top) + 20px) 2px 0;
+  }
+  .hd>div{flex:1;min-width:0}
+  .eb{
+    font-family:var(--fn);font-size:11.5px;letter-spacing:.2em;font-weight:600;
+    color:var(--ink3);text-transform:uppercase;
+  }
+  .eb b{color:var(--accent);font-weight:700}
+  h1{
+    font-family:var(--fh);font-weight:400;font-size:24px;line-height:1.25;
+    margin:4px 0 0;letter-spacing:.01em;
+  }
+  p.sub{
+    margin:7px 0 0;font-size:13.5px;color:var(--ink2);letter-spacing:0;
+  }
+  p.stamp{
+    margin:5px 0 0;font-family:var(--fn);font-size:11.5px;letter-spacing:.03em;
+    color:var(--ink3);
+  }
+  .flake{width:28px;height:28px;flex:0 0 auto;color:var(--accent);opacity:.75}
+
+  /* ── block ────────────────────────────── */
+  .blk{margin:26px 0 0}
+  .bt{
+    display:flex;align-items:center;gap:9px;
+    margin:0 2px 11px;
+    font-size:15px;font-weight:800;letter-spacing:-.01em;color:var(--ink);
+  }
+  .bt .n{
+    font-family:var(--fn);font-size:12.5px;font-weight:700;letter-spacing:.1em;
+    color:var(--accent);
+  }
+  .bt em{
+    font-style:normal;font-weight:600;font-size:12.5px;color:var(--ink3);
+    margin-left:auto;text-align:right;letter-spacing:0;white-space:nowrap;
+  }
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:20px;
+    box-shadow:var(--shadow);
+  }
+
+  /* ── 01 오늘 날씨 ‖ 02 설질 주간 (좌우 2단) ───────────────── */
+  .duo{
+    display:grid;grid-template-columns:133px minmax(0,1fr);
+    gap:10px;align-items:stretch;
+  }
+  .duo>.col{display:flex;flex-direction:column;min-width:0}
+  .bt2{
+    display:flex;align-items:baseline;gap:5px;
+    margin:0 2px 9px;font-size:13px;font-weight:800;letter-spacing:-.01em;
+    line-height:1.25;white-space:nowrap;
+  }
+  .bt2 .n{
+    font-family:var(--fn);font-size:11.5px;font-weight:700;letter-spacing:.08em;
+    color:var(--accent);
+  }
+  .bt2 em{
+    font-style:normal;font-weight:700;font-size:10.5px;color:var(--ink3);
+    margin-left:auto;letter-spacing:0;padding-left:4px;
+  }
+
+  /* 01 오늘 날씨 (좁은 열) */
+  .nowx{flex:1;padding:14px 12px 13px;display:flex;flex-direction:column;min-width:0}
+  .nowx-t{display:flex;align-items:flex-start;justify-content:space-between;gap:2px}
+  .ntemp{
+    font-family:var(--fn);font-size:32px;font-weight:600;line-height:.9;
+    letter-spacing:-.02em;display:flex;align-items:flex-start;
+  }
+  .ntemp i{font-style:normal;font-size:15px;line-height:1;margin-top:2px;color:var(--ink2)}
+  .nhl{
+    display:flex;flex-direction:column;align-items:flex-end;gap:1px;
+    font-size:10.5px;color:var(--ink3);font-weight:600;letter-spacing:0;
+    line-height:1.35;white-space:nowrap;padding-top:1px;
+  }
+  .nhl b{font-family:var(--fn);font-size:13.5px;font-weight:600;color:var(--ink);margin-left:2px}
+  .nhl b.dim{color:var(--ink2)}
+  .ncond{
+    margin:7px 0 0;font-size:14.5px;font-weight:700;line-height:1.3;
+    letter-spacing:-.01em;display:flex;align-items:baseline;gap:5px;flex-wrap:wrap;
+  }
+  .ncond .fl{font-size:11.5px;font-weight:700;color:var(--ink2);letter-spacing:0;white-space:nowrap}
+  .nmini{margin:5px 0 0;font-size:11.5px;line-height:1.5;color:var(--ink2);letter-spacing:0}
+  .nchips{display:flex;flex-direction:column;align-items:flex-start;gap:5px;margin-top:9px}
+  .twpill{
+    font-family:var(--ff);font-size:11px;font-weight:700;color:var(--ink2);
+    background:var(--accent2);border:0;
+    border-radius:999px;padding:3px 9px;white-space:nowrap;letter-spacing:0;
+  }
+  .twpill i{font-style:normal;font-family:var(--fn);font-weight:700;font-size:12.5px;color:var(--accent)}
+  .aq{font-size:11px;font-weight:600;color:var(--ink3);letter-spacing:0;white-space:nowrap}
+  .aq b{color:var(--good);font-weight:800}
+
+  /* 오늘 설질 신호등 (좁은 열 하단) */
+  .sigx{
+    display:flex;align-items:center;gap:6px;margin-top:auto;
+    padding-top:11px;border-top:1px solid var(--line2);
+  }
+  .sigx[datag="good"]{--c:var(--good);--cs:rgba(14,158,98,.14)}
+  .sigx[datag="ok"]{--c:var(--ok);--cs:rgba(214,155,0,.16)}
+  .sigx[datag="warn"]{--c:var(--warn);--cs:rgba(222,69,44,.13)}
+  .lamp{
+    width:19px;height:19px;border-radius:50%;flex:0 0 auto;position:relative;
+    background:
+      radial-gradient(circle at 33% 26%, rgba(255,255,255,.75), rgba(255,255,255,0) 52%),
+      radial-gradient(circle at 50% 118%, rgba(0,0,0,.32), rgba(0,0,0,0) 62%),
+      var(--c);
+    box-shadow:0 0 0 3px var(--cs), 0 3px 10px -3px var(--c);
+  }
+  .lamp::after{content:"";position:absolute;inset:4px;border-radius:50%;border:1px solid rgba(255,255,255,.4)}
+  .sigx b{font-family:var(--fh);font-weight:400;font-size:15.5px;line-height:1.2;letter-spacing:.01em}
+  .sigx .sc{font-family:var(--fn);font-size:13px;font-weight:700;color:var(--c);margin-left:auto;white-space:nowrap}
+  .sigwhy{
+    margin:6px 0 0;font-size:12px;line-height:1.5;color:var(--ink2);
+    letter-spacing:0;word-break:keep-all;
+  }
+
+  /* 02 설질 주간 표 (좁은 열) */
+  .d7c{flex:1;padding:5px 0;overflow:hidden}
+  .d7{
+    display:grid;grid-template-columns:33px 15px minmax(0,1fr) auto 25px;
+    column-gap:5px;align-items:center;
+    padding:9px 12px;font-size:12px;color:var(--ink2);letter-spacing:0;
+  }
+  .d7+.d7{border-top:1px solid var(--line2)}
+  .d7.today{background:var(--card2);box-shadow:inset 3px 0 0 var(--accent)}
+  .d7 .dt{display:flex;align-items:baseline;gap:2px;white-space:nowrap}
+  .d7 .dt b{font-size:13px;font-weight:800;color:var(--ink);letter-spacing:0}
+  .d7 .dt i{font-style:normal;font-family:var(--fn);font-size:12px;font-weight:600;color:var(--ink3)}
+  .d7.today .dt b{color:var(--accent)}
+  .d7 .dd{width:15px;height:15px;color:var(--accent);display:block}
+  .d7 .dc{
+    font-size:12.5px;font-weight:600;color:var(--ink2);
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .d7 .dg{
+    font-family:var(--fn);font-size:13px;font-weight:500;text-align:right;
+    white-space:nowrap;color:var(--ink3);letter-spacing:.01em;
+  }
+  .d7 .dg b{font-weight:700;color:var(--ink);font-size:14px;margin-right:3px}
+  .d7 .ds{
+    display:flex;align-items:center;justify-content:flex-end;gap:3px;
+    font-family:var(--fn);font-size:13.5px;font-weight:700;color:var(--ink3);
+  }
+  .d7 .ds i{width:5px;height:5px;border-radius:50%;background:currentColor;flex:0 0 auto}
+  .d7 .ds[data-g="good"]{color:var(--good)}
+  .d7 .ds[data-g="ok"]{color:var(--ok)}
+  .d7 .ds[data-g="warn"]{color:var(--warn)}
+
+  /* 설질 평가 기준 각주 */
+  .note{
+    margin:13px 2px 0;padding-top:11px;border-top:1px solid var(--line);
+    font-size:11.5px;line-height:1.7;color:var(--ink2);letter-spacing:0;word-break:keep-all;
+  }
+  .note .nt{display:flex;align-items:baseline;gap:6px;white-space:nowrap}
+  .note .nt i{
+    width:6px;height:6px;border-radius:50%;flex:0 0 auto;
+    position:relative;top:-1px;
+  }
+  .note .nt b{flex:0 0 62px;font-weight:800;color:var(--ink)}
+  .note .nt em{
+    flex:0 0 74px;font-style:normal;font-family:var(--fn);
+    font-weight:600;color:var(--ink2);letter-spacing:.01em;
+  }
+  .note .g{background:var(--good)} .note .o{background:var(--ok)} .note .w{background:var(--warn)}
+  .note .nrule{display:block;margin-top:6px;color:var(--ink3);line-height:1.6}
+  .note .nrule b{color:var(--ink2);font-weight:800}
+
+  /* ── 03 list rows ─────────────────────── */
+  .rows{padding:6px 18px}
+  .trow{
+    display:flex;align-items:center;gap:14px;
+    padding:14px 0;border-top:1px solid var(--line2);
+  }
+  .trow:first-child{border-top:0}
+  .trow .rk{
+    flex:0 0 44px;font-size:14px;font-weight:800;color:var(--ink3);letter-spacing:0;
+    white-space:nowrap;
+  }
+  .trow.on .rk{color:var(--accent)}
+  .trow .rv{flex:1;min-width:0;font-size:15px;font-weight:600;letter-spacing:.01em;word-break:keep-all}
+  .trow .rs{font-family:var(--fn);font-size:16px;font-weight:600;white-space:nowrap;text-align:right}
+  .trow .rs i{
+    display:block;font-style:normal;font-family:var(--ff);
+    font-size:12.5px;font-weight:600;color:var(--ink3);letter-spacing:0;margin-top:1px;
+  }
+  .trow .tagp{
+    flex:0 0 auto;font-size:12px;font-weight:800;color:var(--accent);
+    background:var(--accent2);border-radius:999px;padding:2px 9px;
+  }
+
+  .ylinks{display:flex;gap:10px;padding:4px 18px 8px}
+  .lnk{
+    flex:1;display:flex;align-items:center;justify-content:center;gap:7px;
+    min-height:50px;padding:12px 10px;border-radius:14px;
+    font-size:14.5px;font-weight:700;
+    color:var(--ink);background:var(--card2);border:1px solid var(--line);
+    text-decoration:none;white-space:nowrap;
+    min-width:0;
+  }
+  .lnk.p{background:var(--accent);border-color:var(--accent);color:#fff}
+  @media (prefers-color-scheme: dark){ .lnk.p{color:#04202F} }
+  .lnk svg{width:16px;height:16px;flex:0 0 auto}
+  .fine{
+    margin:0;padding:4px 18px 18px;
+    font-size:12.5px;line-height:1.55;color:var(--ink3);word-break:keep-all;
+  }
+
+  .live{display:flex;align-items:center;gap:9px;padding:0 18px 16px;font-size:13px;color:var(--ink2)}
+  .live .lv{width:7px;height:7px;border-radius:50%;background:var(--good);flex:0 0 auto;box-shadow:0 0 0 4px rgba(14,158,98,.13)}
+  .live .lv.off{background:var(--ink3);box-shadow:0 0 0 4px rgba(138,163,184,.14)}
+
+  /* ── 05 슬로프 ──────────────────────── */
+  .times{display:grid;grid-template-columns:1fr 1fr 1fr;border-bottom:1px solid var(--line2)}
+  .tt{padding:12px 6px 11px;text-align:center;min-width:0}
+  .tt+.tt{border-left:1px solid var(--line2)}
+  .tt .k{font-size:11.5px;font-weight:700;color:var(--ink3);letter-spacing:0;white-space:nowrap}
+  .tt .v{
+    font-family:var(--fn);font-size:15px;font-weight:600;margin-top:2px;
+    letter-spacing:.01em;white-space:nowrap;color:var(--ink);
+  }
+  .tt.sum{background:var(--card2)}
+  .tt.sum .k,.tt.sum .v{color:var(--ok)}
+  .tt .sub{font-size:10.5px;font-weight:600;color:var(--ink3);letter-spacing:0;margin-top:1px;white-space:nowrap}
+  .slope{display:flex;align-items:center;gap:10px;padding:11px 18px;border-top:1px solid var(--line2)}
+  .slope:first-of-type{border-top:0}
+  .slope .sn{flex:1;min-width:0;display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
+  .slope .sn b{font-size:14.5px;font-weight:800;letter-spacing:0}
+  .slope .sn i{font-style:normal;font-size:11.5px;font-weight:600;color:var(--ink3);letter-spacing:0}
+  .slope .st{
+    flex:0 0 auto;font-size:11.5px;font-weight:800;color:var(--accent);
+    background:var(--accent2);border-radius:999px;padding:2px 9px;white-space:nowrap;letter-spacing:0;
+  }
+  .slope .st.dim{color:var(--ink3);background:var(--line2)}
+  .lift{
+    margin:0;padding:11px 18px 15px;border-top:1px solid var(--line2);
+    font-size:11.5px;line-height:1.6;color:var(--ink2);word-break:keep-all;letter-spacing:0;
+  }
+  .lift b{color:var(--ink);font-weight:800}
+  .lift em{font-style:normal;color:var(--ink3)}
+
+  /* ── 05 셔틀 ───────────────────────────── */
+  .board{
+    background:linear-gradient(150deg,var(--board) 0%,var(--board2) 100%);
+    border:0;color:#EAF6FF;overflow:hidden;
+    box-shadow:0 16px 32px -26px rgba(8,28,45,.9);
+  }
+  .bcols{display:flex}
+  .bc{flex:1;min-width:0;padding:22px 20px 18px}
+  .bc+.bc{border-left:1px solid rgba(255,255,255,.13)}
+  .bl{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:#9DC8E4;letter-spacing:0}
+  .bl svg{width:13px;height:13px;flex:0 0 auto}
+  .bb{display:flex;align-items:baseline;gap:8px;margin-top:9px}
+  .bb b{font-family:var(--fn);font-size:40px;font-weight:600;line-height:1;letter-spacing:-.01em}
+  .bb .flag{
+    font-size:12px;font-weight:800;color:#04202F;background:#5FCBF5;
+    border-radius:6px;padding:1px 8px;line-height:1.6;white-space:nowrap;flex:0 0 auto;
+  }
+  .bs{font-size:13px;color:#A9CFE6;margin-top:5px;font-weight:500;letter-spacing:0}
+  .bsum{
+    margin:0;padding:16px 20px 18px;border-top:1px solid rgba(255,255,255,.13);
+    font-size:13.5px;line-height:1.65;color:#BCD9EC;word-break:keep-all;
+  }
+  .bsum b{color:#fff;font-weight:700}
+  details.btable{border-top:1px solid rgba(255,255,255,.13)}
+  details.btable>summary{
+    list-style:none;cursor:pointer;display:flex;align-items:center;gap:9px;
+    padding:16px 20px;font-size:13.5px;font-weight:700;color:#BCD9EC;
+  }
+  details.btable>summary::-webkit-details-marker{display:none}
+  details.btable>summary .cnt{
+    font-family:var(--fn);font-size:12.5px;font-weight:600;color:#8FBBD8;letter-spacing:.04em;
+  }
+  details.btable>summary .ar{
+    width:8px;height:8px;border-right:1.8px solid currentColor;border-bottom:1.8px solid currentColor;
+    transform:rotate(-45deg);transition:transform .18s;margin-left:auto;position:relative;top:-2px;
+  }
+  details.btable[open]>summary .ar{transform:rotate(45deg);top:1px}
+  .srow{
+    display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:center;
+    padding:11px 20px;font-size:15px;
+  }
+  .srow.hd{
+    font-size:12px;letter-spacing:.02em;color:#8FBBD8;font-weight:700;
+    padding-top:4px;padding-bottom:8px;
+  }
+  .srow .t{font-family:var(--fn);font-size:17px;font-weight:600;letter-spacing:.02em;color:#EAF6FF}
+  .srow .tag{
+    font-size:12px;font-weight:800;text-align:center;border-radius:6px;padding:2px 8px;white-space:nowrap;
+    color:#B7D6E9;background:rgba(255,255,255,.09);
+  }
+  .srow .tag.we{color:#04202F;background:#7FD3F3}
+  .srow.hit{background:rgba(95,203,245,.16)}
+  .srow.hit .t{color:#8FE0FF}
+  .srow.off{opacity:.38}
+  .srow.gap{
+    display:block;font-size:12.5px;color:#F0C766;padding:9px 20px;
+    background:repeating-linear-gradient(135deg,transparent,transparent 6px,rgba(240,199,102,.09) 6px,rgba(240,199,102,.09) 12px);
+  }
+  .tnote{
+    margin:0;padding:12px 20px 16px;border-top:1px solid rgba(255,255,255,.13);
+    font-size:12.5px;line-height:1.6;color:#8FBBD8;letter-spacing:0;
+  }
+
+  /* ── 계산 기준 (접기) ──────────────────── */
+  details.basis{margin-top:24px;border-top:1px solid var(--line);padding-top:2px}
+  details.basis>summary{
+    list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;
+    padding:11px 2px;font-size:12.5px;font-weight:700;color:var(--ink3);
+  }
+  details.basis>summary::-webkit-details-marker{display:none}
+  details.basis>summary .ar{
+    width:7px;height:7px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;
+    transform:rotate(-45deg);transition:transform .18s;margin-left:auto;position:relative;top:-2px;
+  }
+  details.basis[open]>summary .ar{transform:rotate(45deg);top:1px}
+  details.basis .body{padding:0 2px 12px}
+  details.basis .body p{
+    margin:0 0 10px;font-size:12px;line-height:1.65;color:var(--ink3);word-break:keep-all;
+  }
+  details.basis .body p b{color:var(--ink2);font-weight:700}
+  .drow{
+    display:grid;grid-template-columns:54px 50px 1fr 32px;gap:6px;align-items:center;
+    padding:7px 0;border-top:1px solid var(--line2);
+    font-size:11.5px;color:var(--ink3);
+  }
+  .drow:first-of-type{border-top:0}
+  .drow.hd{font-weight:700;color:var(--ink3)}
+  .drow .sc{font-family:var(--fn);font-size:12.5px;font-weight:700;color:var(--ink2);text-align:right}
+  .leg{display:flex;gap:14px;font-size:11.5px;color:var(--ink3);padding-top:9px;border-top:1px solid var(--line2)}
+  .leg span{display:flex;align-items:center;gap:5px}
+  .leg i{width:7px;height:7px;border-radius:50%;display:inline-block}
+  .leg .g{background:var(--good)} .leg .o{background:var(--ok)} .leg .w{background:var(--warn)}
+
+  /* ── foot ─────────────────────────────── */
+  .ft{margin:20px 2px 0;display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+  .ft p{margin:0;font-size:12.5px;line-height:1.6;color:var(--ink3);flex:1;word-break:keep-all}
+  .ft p a{color:var(--ink3)}
+  .ft p .al{color:var(--ink2)}
+  .rf{
+    flex:0 0 auto;display:flex;align-items:center;gap:6px;
+    font-size:12.5px;font-weight:700;color:var(--ink2);text-decoration:none;
+    border:1px solid var(--line);border-radius:999px;padding:8px 12px;white-space:nowrap;
+    background:var(--card);
+  }
+  .rf svg{width:13px;height:13px;flex:0 0 auto}
+
+  @media (max-width:380px){
+    .wrap{padding:0 15px}
+    .duo{grid-template-columns:124px minmax(0,1fr);gap:8px}
+    .ntemp{font-size:29px}
+    .ntemp i{font-size:14px}
+    .ncond{font-size:14px}
+    .d7{grid-template-columns:30px 14px minmax(0,1fr) auto 23px;column-gap:4px;padding:8px 10px}
+    .d7 .dd{width:14px;height:14px}
+    .d7 .dc{font-size:11.5px}
+    .twpill{font-size:10.5px;padding:2px 7px}
+    .bb b{font-size:34px}
+    .bc{padding:20px 16px 16px}
+    .srow{padding:11px 16px;gap:8px}
+    .srow .t{font-size:16px}
+    .trow{gap:10px}
+    .trow .rk{flex:0 0 36px}
+    .trow .rv{font-size:14.5px}
+    .lnk{font-size:13.5px;gap:5px}
+    .lnk svg{width:14px;height:14px}
+  }
+  @media (max-width:340px){
+    .d7 .dc{display:none}
+    .d7{grid-template-columns:30px 14px 1fr auto 23px}
+  }
+  button.rf{font-family:var(--ff);cursor:pointer;-webkit-appearance:none}
+  button.rf:active{transform:scale(.97)}
+  .webnote{color:var(--ink3)}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hd">
+    <div>
+      <div class="eb">Phoenix Pyeongchang <b>· 26/27</b></div>
+      <h1>휘닉스 평창</h1>
+    </div>
+    <svg class="flake" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true">
+      <path d="M12 2.8v18.4M4 7.4l16 9.2M20 7.4 4 16.6"/>
+      <path d="M12 5.7 10 7.7M12 5.7l2 2M12 18.3l-2-2M12 18.3l2-2M5.3 9.7l.3 2.8M5.3 9.7l2.6-.9M18.7 14.3l-.3-2.8M18.7 14.3l-2.6.9M6.7 15.2l2.3 1.6M6.7 15.2l.6-2.8M17.3 8.8l-2.3-1.6M17.3 8.8l-.6 2.8"/>
+    </svg>
+  </header>
+  <p class="sub">호텔어라운드 평창 · 스키하우스까지 차 3분</p>
+  <p class="stamp">12.13(일) 18:17 예보 기준 · Apple Weather · Open-Meteo</p>
+
+  <!-- 01 오늘 날씨 ‖ 02 설질 주간 -->
+  <section class="blk">
+    <div class="duo">
+
+      <div class="col">
+        <h2 class="bt2"><span class="n">01</span>오늘 날씨</h2>
+        <div class="card nowx">
+          <div class="nowx-t">
+            <div class="ntemp">3<i>°</i></div>
+            <div class="nhl">
+              <span>최고<b>5°</b></span>
+              <span>최저<b class="dim">0°</b></span>
+            </div>
+          </div>
+          <p class="ncond">이슬비 <span class="fl">체감 2°</span></p>
+          <p class="nmini">습도 86%<br>바람 NE 8km/h</p>
+          <div class="nchips">
+            <span class="twpill">습구온도 <i id="nowtw">1.7</i>°</span>
+            <span class="aq">미세먼지 <b>좋음</b></span>
+          </div>
+          <div class="sigx" id="sig" datag="warn">
+            <span class="lamp"></span>
+            <b id="sigword">주의</b>
+            <span class="sc" id="sigscore">31점</span>
+          </div>
+          <p class="sigwhy" id="sigwhy">이슬비로 설면이 젖었어요. 밤에 얼면 아침 빙판.</p>
+        </div>
+      </div>
+
+      <div class="col">
+        <h2 class="bt2"><span class="n">02</span>설질 주간<em id="sigrange">12.13~12.19</em></h2>
+        <div class="card d7c" id="d7list"></div>
+      </div>
+
+    </div>
+
+    <p class="note">
+      <span class="nt"><i class="g"></i><b>좋음 75↑</b><em>Tw −2.5°↓</em>단단한 설면</span>
+      <span class="nt"><i class="o"></i><b>양호 50~74</b><em>Tw −2.5~0°</em>오후엔 조금 무름</span>
+      <span class="nt"><i class="w"></i><b>주의 49↓</b><em>Tw 0°↑</em>습설 · 비·강풍이면 빙판</span>
+      <span class="nrule"><b>설질 지수</b>는 습구온도(Tw)로 등급을 정하고 강수·바람·야간 결빙·일교차로 100점을 매깁니다. 날짜별 수치는 맨 아래 <b>날짜별 지표</b>에.</span>
+    </p>
+  </section>
+
+  <!-- 03 요가 -->
+  <section class="blk">
+    <h2 class="bt"><span class="n">03</span>요가<em>L층 웰니스룸 · 무료 60분</em></h2>
+    <div class="card">
+      <div class="rows" id="yoga"></div>
+      <div class="ylinks">
+        <a class="lnk p" href="https://m.site.naver.com/26CLG">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.6"/><path d="M3.5 9.6h17M8 3.2v3.6M16 3.2v3.6"/></svg>
+          예약하기
+        </a>
+        <a class="lnk" href="tel:07086862985">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6.6 3.5h2.9l1.4 4-2 1.4a12 12 0 0 0 6.2 6.2l1.4-2 4 1.4v2.9c0 1.1-.9 2-2 2A15.6 15.6 0 0 1 4.6 5.5c0-1.1.9-2 2-2Z"/></svg>
+          070-8686-2985
+        </a>
+      </div>
+      <p class="fine">현장 배너 시간(07:00~08:30 · 19:30~21:00)과 달라요. 예약 달력 시간으로 가세요.</p>
+    </div>
+  </section>
+
+  <!-- 04 식당 -->
+  <section class="blk">
+    <h2 class="bt"><span class="n">04</span>식당<em>호텔 내</em></h2>
+    <div class="card">
+      <div class="rows">
+        <div class="trow">
+          <span class="rk">라포레</span>
+          <span class="rv">L층 조식</span>
+          <span class="rs">07:30–12:00<i>L.O 11:20</i></span>
+        </div>
+        <div class="trow">
+          <span class="rk">CU</span>
+          <span class="rv">편의점 · 지하</span>
+          <span class="rs">24시간</span>
+        </div>
+      </div>
+      <p class="live" id="live"><span class="lv off"></span><span>지금은 CU만 · 라포레 07:30 오픈</span></p>
+    </div>
+  </section>
+
+  <!-- 05 슬로프 · 정설 -->
+  <section class="blk">
+    <h2 class="bt"><span class="n">05</span>슬로프<em>4면 오픈 / 전체 18면</em></h2>
+    <div class="card">
+      <div class="times">
+        <div class="tt"><div class="k">주간</div><div class="v">09:00–16:00</div></div>
+        <div class="tt sum"><div class="k">정설</div><div class="v">16:00–18:00</div><div class="sub">리프트 멈춤</div></div>
+        <div class="tt"><div class="k">야간</div><div class="v">18:00–22:00</div></div>
+      </div>
+      <div class="slope"><span class="sn"><b>스패로우</b><i>초급 · 978m</i></span><span class="st">주·야</span></div>
+      <div class="slope"><span class="sn"><b>도도</b><i>초급 · 350m · 강습전용</i></span><span class="st dim">주간만</span></div>
+      <div class="slope"><span class="sn"><b>호크</b><i>중급 · 643m</i></span><span class="st">주·야</span></div>
+      <div class="slope"><span class="sn"><b>챔피온</b><i>상급 · 960m</i></span><span class="st">~15:50 · ~21:50</span></div>
+      <p class="lift"><b>리프트 5기</b> 스패로우 · 도도(주간만) · 호크<br>콘돌 ~15:50 / ~21:50 · 곤돌라 ~15:40 / ~21:40<br><em>정설 16:00~18:00에는 슬로프를 정비하고 리프트가 서지 않아요. 기준 2026-12-13(일) · 휘닉스 스노우파크 공식</em></p>
+    </div>
+  </section>
+
+  <!-- 06 셔틀 -->
+  <section class="blk">
+    <h2 class="bt"><span class="n">06</span>셔틀<em id="nowstamp">기기 시각 기준</em></h2>
+    <div class="card board">
+      <div class="bcols">
+        <div class="bc">
+          <span class="bl">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+            호텔 → 스키장
+          </span>
+          <div class="bb"><b id="nh">--:--</b><span class="flag" id="fh">오늘</span></div>
+          <div class="bs" id="sh">계산 중</div>
+        </div>
+        <div class="bc">
+          <span class="bl">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5M11 6l-6 6 6 6"/></svg>
+            스키장 → 호텔
+          </span>
+          <div class="bb"><b id="ns">--:--</b><span class="flag" id="fs">오늘</span></div>
+          <div class="bs" id="ss">계산 중</div>
+        </div>
+      </div>
+      <p class="bsum">
+        호텔 <b>매시 30분</b> · 스키장 <b>매시 45분</b><br>
+        <b>12:30~13:30</b> 점심 휴게<br>
+        막차 <b>일~목 18:45</b> / <b>금·토 20:45</b>
+      </p>
+      <details class="btable" open>
+        <summary>전체 시간표 <span class="cnt" id="cnt">12편</span><span class="ar"></span></summary>
+        <div class="srow hd"><span>호텔 출발</span><span>스키장 출발</span><span>운행</span></div>
+        <div id="table"></div>
+        <p class="tnote">금·토만 19:30 · 20:30편이 더 있어요. 호텔 로비 앞에서 타면 됩니다.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- 계산 기준 -->
+  <details class="basis">
+    <summary>날짜별 지표 · Tw·강수·바람<span class="ar"></span></summary>
+    <div class="body">
+      <p>
+        <b>습구온도(Tw)</b>는 기온·습도에서 Stull(2011) 근사식으로 계산합니다. 낮 07~17시 중 Tw가 가장 높은 시간값을 쓰고,
+        기온·습도·강수량·바람은 Open-Meteo, 최저·최고·강수확률·날씨는 Apple Weather입니다.
+        점수는 등급 밴드 안에서만 움직여 등급과 어긋나지 않습니다.
+      </p>
+      <div class="drow hd">
+        <span>날짜</span><span>Tw</span><span>강수 · 바람</span><span class="sc">점수</span>
+      </div>
+      <div id="drows"></div>
+    </div>
+  </details>
+
+  <footer class="ft">
+    <p><span class="al">&#xF8FF; Weather</span> · <a href="https://developer.apple.com/weatherkit/data-source-attribution/">Apple Weather</a> · <a href="https://open-meteo.com/">Open-Meteo</a><br>설질 지수는 위 지표를 합산한 참고값<br><span class="webnote">웹판은 12.13 예보를 담고 있어요. 새 예보는 피클 앱에서 받습니다.</span></p>
+    <button class="rf" type="button" onclick="location.reload()" title="페이지를 다시 엽니다">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4.2V9h-4.8"/></svg>
+      새로고침
+    </button>
+  </footer>
+</div>
+
+<script>
+/* ═══════════════════════════════════════════════════════════════
+   설질 지표
+   - 습구온도 Tw: Stull(2011) 공식. 기온·습도는 낮 07~17시 중
+     Tw가 가장 높은 시간값 (Apple Weather 고/저·강수확률·날씨 /
+     Open-Meteo 시간별 기온·습도·강수량·바람)
+   - 등급: Tw > 0 = 주의(습설) / -2.5 < Tw ≤ 0 = 양호(경계·오후 무름)
+           / Tw ≤ -2.5 = 좋음(제설·최단 설면)
+   - 지수(100점): Tw 기준 밴드에서 시작해 액상 강수량·바람(≥15km/h)·
+     야간 동결(≤-3°)·일교차(≥8°)를 가감. 밴드를 넘지 않아 등급과 어긋나지 않음.
+   ═══════════════════════════════════════════════════════════════ */
+function wetBulb(T, RH){
+  RH = Math.min(99, Math.max(5, RH));
+  return T * Math.atan(0.151977 * Math.sqrt(RH + 8.313659))
+       + Math.atan(T + RH) - Math.atan(RH - 1.676331)
+       + 0.00391838 * Math.pow(RH, 1.5) * Math.atan(0.023101 * RH)
+       - 4.686035;
+}
+
+const ICONS = {
+  sun:'<circle cx="12" cy="12" r="4.1"/><path d="M12 2.9v2.2M12 18.9v2.2M2.9 12h2.2M18.9 12h2.2M5.6 5.6l1.5 1.5M16.9 16.9l1.5 1.5M18.4 5.6l-1.5 1.5M7.1 16.9l-1.5 1.5"/>',
+  cloud:'<path d="M7.4 18.2h9.4a3.6 3.6 0 0 0 .2-7.2 4.8 4.8 0 0 0-9.2-1 4.3 4.3 0 0 0-.4 8.2Z"/>',
+  flurry:'<path d="M7.2 14.6h9.4a3.3 3.3 0 0 0 .2-6.6 4.4 4.4 0 0 0-8.4-1 3.9 3.9 0 0 0-1.2 7.6Z"/><path d="M8.6 18.1v2.2M7.7 18.7l1.9 1.1M9.5 18.7l-1.9 1.1M15.4 18.1v2.2M14.5 18.7l1.9 1.1M16.3 18.7l-1.9 1.1"/>',
+  rain:'<path d="M7.2 14.2h9.4a3.3 3.3 0 0 0 .2-6.6 4.4 4.4 0 0 0-8.4-1 3.9 3.9 0 0 0-1.2 7.6Z"/><path d="M8.9 16.4l-1 3.4M12.6 16.4l-1 3.4M16.3 16.4l-1 3.4"/>',
+  sleet:'<path d="M7.2 14.2h9.4a3.3 3.3 0 0 0 .2-6.6 4.4 4.4 0 0 0-8.4-1 3.9 3.9 0 0 0-1.2 7.6Z"/><path d="M9.4 16.6l-.9 3M16.2 16.6l-.9 3M12.8 17.2v2.6M11.7 17.8l2.2 1.3M14 17.8l-2.2 1.3"/>',
+  snow:'<path d="M7.2 14.6h9.4a3.3 3.3 0 0 0 .2-6.6 4.4 4.4 0 0 0-8.4-1 3.9 3.9 0 0 0-1.2 7.6Z"/><path d="M8.2 17.4v3.4M6.7 18.3l3 1.7M9.7 18.3l-3 1.7M15.8 17.4v3.4M14.3 18.3l3 1.7M17.3 18.3l-3 1.7"/>'
+};
+
+/* hi·lo·pop·상태 = Apple Weather 일별(2026-12-13 18:17 조회)
+   T·RH = 낮 07~17시 중 Tw 최대 시간 / mm = 낮 시간 강수합(mm)
+   wind = 낮 최대 풍속(km/h) / nmin = 야간(20~06시) 최저기온 = Open-Meteo */
+const W = [
+  {d:'2026-12-13', c:'이슬비',   ic:'rain',   hi:5,  lo:0,  pop:90,
+   T:3.2,  RH:87, hour:'14', mm:0.3, wind:6.9,  nmin:-3.2, hhi:3.2,  hlo:-3.2,
+   why:'이슬비로 설면이 젖었어요. 밤에 얼면 아침 빙판.'},
+  {d:'2026-12-14', c:'이슬비',   ic:'rain',   hi:3,  lo:-1, pop:87,
+   T:-0.4, RH:79, hour:'07', mm:0.0, wind:15.6, nmin:-3.4, hhi:1.9,  hlo:-3.4,
+   why:'바람이 세고 오후엔 살짝 무러요.'},
+  {d:'2026-12-15', c:'눈발',     ic:'flurry', hi:1,  lo:-2, pop:51,
+   T:-0.9, RH:77, hour:'14', mm:0.0, wind:10.9, nmin:-4.1, hhi:-0.9, hlo:-4.1,
+   why:'하루 종일 영하. 단단하고 보송한 설면.'},
+  {d:'2026-12-16', c:'눈',       ic:'snow',   hi:2,  lo:-2, pop:71,
+   T:1.6,  RH:80, hour:'16', mm:2.3, wind:11.1, nmin:-5.3, hhi:1.6,  hlo:-5.3,
+   why:'눈이 젖은 채 쌓여요. 아래 슬로프는 무거움.'},
+  {d:'2026-12-17', c:'눈',       ic:'snow',   hi:3,  lo:-1, pop:85,
+   T:-0.2, RH:99, hour:'12', mm:2.4, wind:21.9, nmin:-4.1, hhi:0.2,  hlo:-4.1,
+   why:'강풍 22km/h. 리프트 운행부터 확인하세요.'},
+  {d:'2026-12-18', c:'구름조금', ic:'cloud',  hi:0,  lo:-4, pop:0,
+   T:-1.2, RH:41, hour:'14', mm:0.0, wind:16.1, nmin:-9.3, hhi:-1.2, hlo:-9.3,
+   why:'이번 주 최상. 마른 눈에 단단한 설면.'},
+  {d:'2026-12-19', c:'흐림',     ic:'cloud',  hi:2,  lo:-6, pop:0,
+   T:-0.1, RH:33, hour:'16', mm:0.0, wind:3.2,  nmin:-11.4,hhi:-0.1, hlo:-11.4,
+   why:'아침 -11°, 주말 내내 단단하게 유지.'}
+];
+const WD = '일월화수목금토';
+const WORD = {good:'좋음', ok:'양호', warn:'주의'};
+
+function isoDay(s){ const p = s.split('-').map(Number); return new Date(p[0], p[1]-1, p[2]); }
+function sameDay(a,b){ return a.getFullYear()===b.getFullYear() && a.getMonth()===b.getMonth() && a.getDate()===b.getDate(); }
+function r1(x){ return Math.round(x*10)/10; }
+function md(dt){ return (dt.getMonth()+1) + '.' + dt.getDate(); }
+
+function assess(x){
+  const tw = wetBulb(x.T, x.RH);
+  let tier = tw > 0 ? 'warn' : (tw > -2.5 ? 'ok' : 'good');
+  if (x.mm >= 0.5 && tw > -1.5) tier = 'warn';            // 액상 강수로 표면 젖음
+  let base, lo, hi;
+  if (tier === 'good'){ base = 75 + Math.min(25, (-tw - 2.5) * 5); lo = 75; hi = 100; }
+  else if (tier === 'ok'){ base = 50 + 25 * (1 - Math.abs(tw) / 2.5); lo = 50; hi = 74; }
+  else { base = 50 - 45 * Math.min(1, Math.max(0, tw) / 4); lo = 0; hi = 49; }
+  let s = base;
+  if (x.mm >= 0.3){ s += (tw > 0) ? -Math.min(15, 4 * x.mm) : Math.min(6, 1.5 * x.mm); }
+  if (x.wind >= 20) s -= 8; else if (x.wind >= 15) s -= 5;  // 강풍: 풍식·빙판 노출
+  if (x.nmin <= -3) s += 4; else if (x.nmin >= 0.5) s -= 6; // 야간 동결 여부
+  if (x.hhi - x.hlo >= 8) s -= 2;                          // 큰 일교차 = 융해·재결빙 반복
+  s = Math.max(lo, Math.min(hi, Math.round(s)));
+  return {tw:tw, tier:tier, score:s};
+}
+
+const today = new Date();
+W.forEach(function(x){ const a = assess(x); x.tw = a.tw; x.tier = a.tier; x.score = a.score; });
+
+/* ── 01 오늘 설질 + 02 설질 주간(7일) ─────────── */
+function buildSignal(){
+  const t = W.find(function(x){ return sameDay(isoDay(x.d), today); });
+  const box = document.getElementById('sig');
+  if (!t){
+    box.setAttribute('datag', 'ok');
+    document.getElementById('sigword').textContent = '예보 지남';
+    document.getElementById('sigscore').textContent = '—';
+    document.getElementById('sigwhy').textContent = '이 화면의 예보가 지났어요. 새로고침을 눌러 최신 예보를 받아 주세요.';
+  } else {
+    box.setAttribute('datag', t.tier);
+    document.getElementById('sigword').textContent = WORD[t.tier];
+    document.getElementById('sigscore').textContent = t.score + '점';
+    document.getElementById('sigwhy').textContent = t.why;
+  }
+
+  document.getElementById('d7list').innerHTML = W.map(function(x){
+    const dt = isoDay(x.d);
+    const on = sameDay(dt, today);
+    const lab = on
+      ? '<b>오늘</b>'
+      : '<b>' + WD[dt.getDay()] + '</b><i>' + dt.getDate() + '</i>';
+    return '<div class="d7' + (on ? ' today' : '') + '">'
+      + '<span class="dt">' + lab + '</span>'
+      + '<svg class="dd" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' + ICONS[x.ic] + '</svg>'
+      + '<span class="dc">' + x.c + '</span>'
+      + '<span class="dg"><b>' + x.hi + '°</b> ' + x.lo + '°</span>'
+      + '<span class="ds" data-g="' + x.tier + '"><i></i>' + x.score + '</span>'
+      + '</div>';
+  }).join('');
+
+  document.getElementById('drows').innerHTML = W.map(function(x){
+    const dt = isoDay(x.d);
+    const mm = x.mm < 0.05 ? '0mm' : x.mm.toFixed(1) + 'mm';
+    return '<div class="drow">'
+      + '<span>' + md(dt) + ' ' + WD[dt.getDay()] + '</span>'
+      + '<span>Tw ' + r1(x.tw) + '°</span>'
+      + '<span>' + mm + ' · ' + Math.round(x.wind) + 'km/h</span>'
+      + '<span class="sc">' + x.score + '</span>'
+      + '</div>';
+  }).join('');
+
+  const first = isoDay(W[0].d), last = isoDay(W[W.length-1].d);
+  document.getElementById('sigrange').textContent = md(first) + '~' + md(last);
+}
+
+document.getElementById('nowtw').textContent = r1(wetBulb(3, 86));
+
+/* ── 03 요가 ─────────────────────────────── */
+const YOGA = {5:['17:00'], 6:['08:00','09:15','17:00','18:15'], 0:['08:00','09:15']};
+function buildYoga(){
+  const dow = today.getDay();
+  document.getElementById('yoga').innerHTML = [5,6,0].map(function(d){
+    const on = (d === dow);
+    return '<div class="trow' + (on ? ' on' : '') + '">'
+      + '<span class="rk">' + '일월화수목금토'[d] + '</span>'
+      + '<span class="rv">' + YOGA[d].join(' · ') + '</span>'
+      + (on ? '<span class="tagp">오늘</span>' : '')
+      + '</div>';
+  }).join('');
+}
+
+/* ── 04 식당 ─────────────────────────────── */
+function paintLive(){
+  const d = new Date();
+  const m = d.getHours()*60 + d.getMinutes();
+  const el = document.getElementById('live');
+  if (m >= 450 && m <= 680)
+    el.innerHTML = '<span class="lv"></span><span>지금 라포레 조식 영업 중 · L.O 11:20</span>';
+  else if (m < 450)
+    el.innerHTML = '<span class="lv off"></span><span>지금은 CU만 · 라포레 07:30 오픈</span>';
+  else
+    el.innerHTML = '<span class="lv off"></span><span>라포레 종료 · CU만 (무인 주류·담배 불가)</span>';
+}
+
+/* ── 05 셔틀 ─────────────────────────────── */
+const ROWS = [
+  {h:'08:30', s:'08:45', we:false},{h:'09:30', s:'09:45', we:false},
+  {h:'10:30', s:'10:45', we:false},{h:'11:30', s:'11:45', we:false},
+  {gap:'12:30 ~ 13:30 · 점심시간 미운행'},
+  {h:'13:30', s:'13:45', we:false},{h:'14:30', s:'14:45', we:false},
+  {h:'15:30', s:'15:45', we:false},{h:'16:30', s:'16:45', we:false},
+  {h:'17:30', s:'17:45', we:false},{h:'18:30', s:'18:45', we:false},
+  {h:'19:30', s:'19:45', we:true}, {h:'20:30', s:'20:45', we:true}
+];
+function runsOn(r, dow){ return !r.we || dow === 5 || dow === 6; }
+function hhmm(x){ return String(x.getHours()).padStart(2,'0') + ':' + String(x.getMinutes()).padStart(2,'0'); }
+function nextDep(key){
+  const now = new Date();
+  for (let off = 0; off < 8; off++){
+    const base = new Date(now.getFullYear(), now.getMonth(), now.getDate() + off);
+    for (const r of ROWS){
+      if (r.gap || !runsOn(r, base.getDay())) continue;
+      const p = r[key].split(':');
+      const at = new Date(base.getFullYear(), base.getMonth(), base.getDate(), +p[0], +p[1], 0, 0);
+      if (at.getTime() > now.getTime()) return {row:r, at:at, off:off};
+    }
+  }
+  return null;
+}
+function leftLabel(at){
+  const ms = at.getTime() - Date.now();
+  if (ms <= 60000) return '곧 출발';
+  const min = Math.round(ms / 60000);
+  if (min < 60) return min + '분 후';
+  const h = Math.floor(min/60), m = min % 60;
+  return h + '시간' + (m ? ' ' + m + '분' : '') + ' 후';
+}
+function paintNext(){
+  const now = new Date();
+  const stamp = md(now) + '(' + WD[now.getDay()] + ') ' + hhmm(now) + ' 기준';
+  document.getElementById('nowstamp').textContent = stamp;
+
+  [['h','nh','fh','sh'],['s','ns','fs','ss']].forEach(function(k){
+    const n = nextDep(k[0]);
+    const t = document.getElementById(k[1]), f = document.getElementById(k[2]), s = document.getElementById(k[3]);
+    if (!n){ t.textContent = '--:--'; f.textContent = '운행 없음'; s.textContent = ''; return; }
+    t.textContent = hhmm(n.at);
+    f.textContent = n.off === 0 ? '오늘' : (n.off === 1 ? '내일' : md(n.at));
+    s.textContent = leftLabel(n.at);
+  });
+
+  const friSat = (now.getDay() === 5 || now.getDay() === 6);
+  const nh = nextDep('h'), ns = nextDep('s');
+  const hit = {};
+  if (nh && nh.off === 0) hit[nh.row.h] = 1;
+  if (ns && ns.off === 0) hit[ns.row.s] = 1;
+
+  document.getElementById('table').innerHTML = ROWS.map(function(r){
+    if (r.gap) return '<div class="srow gap">' + r.gap + '</div>';
+    const cls = 'srow' + (hit[r.h] ? ' hit' : '') + (r.we && !friSat ? ' off' : '');
+    return '<div class="' + cls + '">'
+      + '<span class="t">' + r.h + '</span>'
+      + '<span class="t">' + r.s + '</span>'
+      + '<span class="tag' + (r.we ? ' we' : '') + '">' + (r.we ? '금·토' : '매일') + '</span>'
+      + '</div>';
+  }).join('');
+  document.getElementById('cnt').textContent = ROWS.filter(function(r){ return !r.gap; }).length + '편';
+}
+
+buildSignal();
+buildYoga();
+paintLive();
+paintNext();
+setInterval(function(){ paintNext(); paintLive(); }, 30000);
+</script>
+<script>
+if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+  navigator.serviceWorker.register('sw.js');
+}
+</script>
+</body>
+</html>
