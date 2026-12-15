@@ -30,6 +30,8 @@
     --good:#0E9E62;
     --ok:#D69B00;
     --warn:#DE452C;
+    --sat:#0E7FB8;
+    --sun:#D7321C;
     --board:#0C2537;
     --board2:#123C58;
     --shadow:0 1px 2px rgba(11,33,51,.05),0 14px 30px -24px rgba(11,33,51,.55);
@@ -53,6 +55,8 @@
       --good:#35D392;
       --ok:#F2BC2A;
       --warn:#FF7A5C;
+      --sat:#5AC6F2;
+      --sun:#FF6B4A;
       --board:#091B29;
       --board2:#0F3550;
       --shadow:0 1px 2px rgba(0,0,0,.4),0 14px 30px -24px rgba(0,0,0,.95);
@@ -204,6 +208,11 @@
   .d7 .dt b{font-size:13px;font-weight:800;color:var(--ink);letter-spacing:0}
   .d7 .dt i{font-style:normal;font-family:var(--fn);font-size:12px;font-weight:600;color:var(--ink3)}
   .d7.today .dt b{color:var(--accent)}
+  /* 주말 요일 — 토 파랑 · 일 빨강 */
+  .d7.sat .dt b{color:var(--sat)}
+  .d7.sun .dt b{color:var(--sun)}
+  .d7.today.sat{box-shadow:inset 3px 0 0 var(--sat)}
+  .d7.today.sun{box-shadow:inset 3px 0 0 var(--sun)}
   .d7 .dt .omk{font-style:normal;font-size:10px;font-weight:800;color:var(--ink3);margin-left:1px}
   .d7 .dd{width:15px;height:15px;color:var(--accent);display:block}
   .d7 .dc{
@@ -423,7 +432,14 @@
     cursor:pointer;min-height:44px}
   .rd:first-child{border-top:0}
   .rd .rdt{flex:0 0 44px;font-size:13px;font-weight:800;color:var(--ink3);letter-spacing:0;white-space:nowrap}
+  .rd.on{background:var(--card2);box-shadow:inset 3px 0 0 var(--accent)}
   .rd.on .rdt{color:var(--accent)}
+  /* 주말 요일 — 토 파랑 · 일 빨강 */
+  .rd .rdt .wd{font-weight:800}
+  .rd.sat .rdt .wd{color:var(--sat)}
+  .rd.sun .rdt .wd{color:var(--sun)}
+  .rd.on.sat{box-shadow:inset 3px 0 0 var(--sat)}
+  .rd.on.sun{box-shadow:inset 3px 0 0 var(--sun)}
   .rd .rdc{flex:0 0 auto;font-family:var(--fn);font-size:12.5px;font-weight:600;color:var(--ink2);letter-spacing:.02em}
   .rd .rdn{flex:1;min-width:0;font-size:13px;font-weight:600;color:var(--ink);letter-spacing:0;
     white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left}
@@ -823,6 +839,8 @@ const SF = {
 };
 
 const WD = '일월화수목금토';
+/* 주말 행 표시 — 토(6) 파랑 · 일(0) 빨강 */
+function wkCls(dow){ return dow === 6 ? ' sat' : (dow === 0 ? ' sun' : ''); }
 const WORD = {good:'좋음', ok:'양호', warn:'주의'};
 const PN = {AM:'오전', PM:'오후', N:'밤'};
 
@@ -910,7 +928,7 @@ function buildSignal(){
       ? '<b>오늘</b>'
       : '<b>' + WD[dt.getDay()] + '</b><i>' + dt.getDate() + '</i>';
     const omk = x.om ? '<em class="omk">*</em>' : '';
-    return '<div class="d7' + (on ? ' today' : '') + '">'
+    return '<div class="d7' + (on ? ' today' : '') + wkCls(dt.getDay()) + '">'
       + '<span class="dt">' + lab + omk + '</span>'
       + '<svg class="dd" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' + ICONS[WXD[x.rep.wx].ic] + '</svg>'
       + '<span class="dc">' + WXD[x.rep.wx].c + '</span>'
@@ -1017,8 +1035,8 @@ function paintRoom(){
     const cell = (editD === key)
       ? '<input class="rdin" type="text" value="' + esc(names.join(', ')) + '" placeholder="이름, 이름" data-d="' + key + '">'
       : '<span class="rdn' + (names.length ? '' : ' empty') + '">' + (names.length ? esc(names.join(', ')) : '＋ 이름') + '</span>';
-    rows.push('<div class="rd' + (on ? ' on' : '') + '" data-d="' + key + '">'
-      + '<span class="rdt">' + WD[dt.getDay()] + ' ' + dt.getDate() + '</span>'
+    rows.push('<div class="rd' + (on ? ' on' : '') + wkCls(dt.getDay()) + '" data-d="' + key + '">'
+      + '<span class="rdt"><b class="wd">' + WD[dt.getDay()] + '</b> ' + dt.getDate() + '</span>'
       + '<span class="rdc">' + names.length + '명</span>'
       + cell
       + '</div>');
