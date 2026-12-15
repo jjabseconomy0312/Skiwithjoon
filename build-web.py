@@ -6,6 +6,7 @@
   2) 피클 전용 `prompt:` 새로고침 링크 → 페이지를 다시 여는 단추
   3) 아래쪽에 웹판 안내 한 줄
   4) 서비스 워커(sw.js) 등록
+(시즌방은 브라우저 localStorage 에 저장되므로 웹판에서는 그 브라우저에만 남습니다.)
 
 사용법:
     python3 build-web.py                       # 이 파일 옆에 index.html을 씁니다
@@ -24,7 +25,7 @@ CANDIDATES = [
 
 HEAD_ADD = """<title>스키 시즌</title>
 <meta name="robots" content="noindex, nofollow">
-<meta name="description" content="휘닉스 평창 스키 시즌 — 오늘 날씨와 습구온도 설질 지수, 7일 전망, 요가·식당·셔틀 시간표">
+<meta name="description" content="휘닉스 평창 스키 시즌 — 고도별(1080·880·680m) 설질 예보, 시즌방 현황, 슬로프·셔틀·요가 시간표">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -37,7 +38,7 @@ RELOAD_BUTTON = """    <button class="rf" type="button" onclick="location.reload
       새로고침
     </button>"""
 
-FOOT_ADD = """<br>설질 지수는 위 지표를 합산한 참고값<br><span class="webnote">웹판은 12.13 예보를 담고 있어요. 새 예보는 피클 앱에서 받습니다.</span></p>"""
+FOOT_ADD = """<br>설질 지수는 위 지표를 합산한 참고값<br><span class="webnote">웹판은 12.15 08:00 Snow-Forecast 발표를 담고 있어요. 시즌방 명단은 이 브라우저에만 저장됩니다.</span></p>"""
 
 CSS_ADD = """  button.rf{font-family:var(--ff);cursor:pointer;-webkit-appearance:none}
   button.rf:active{transform:scale(.97)}
