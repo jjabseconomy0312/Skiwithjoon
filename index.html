@@ -349,6 +349,15 @@
   details.basis .body{padding:0 2px 12px}
   details.basis .body p{margin:0 0 9px;font-size:11px;line-height:1.7;color:var(--ink3);word-break:keep-all}
   details.basis .body p b{color:var(--ink2);font-weight:800}
+  .twt{margin-top:11px;padding-top:11px;border-top:1px solid var(--line2)}
+  .twt .twh{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:5px;
+    font-size:10.5px;font-weight:800;color:var(--ink3);letter-spacing:0}
+  .twt .tgr{display:grid;grid-template-columns:52px repeat(3,minmax(0,1fr));gap:2px 6px;align-items:center;
+    padding:2px 0;border-top:1px solid var(--line2);font-size:11px}
+  .twt .tgr:first-of-type{border-top:0}
+  .twt .td{font-size:10.5px;font-weight:800;color:var(--ink3);white-space:nowrap}
+  .twt .tv{font-family:var(--fn);font-size:12px;font-weight:600;text-align:center;color:var(--ink2);letter-spacing:.01em}
+  .twt .tv[data-g=good]{color:var(--good)} .twt .tv[data-g=ok]{color:var(--ok)} .twt .tv[data-g=warn]{color:var(--warn)}
   .leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:11px;color:var(--ink3);font-weight:700}
   .leg span{display:flex;align-items:center;gap:5px;white-space:nowrap}
   .leg i{width:7px;height:7px;border-radius:50%;display:inline-block}
@@ -630,6 +639,7 @@
         Tw가 0° 위면 <b>주의</b>, −2.5~0°면 <b>양호</b>, −2.5° 아래면 <b>좋음</b>입니다.</p>
       <p><b>점수</b>는 등급 밴드 안에서만 움직입니다 — 신설이 쌓이면 오르고, 바람 15km/h 이상(풍식)과 빙결고도 900m 이상(아래 슬로프 젖음)은 깎습니다.</p>
       <p><b>빙결고도(Freeze m)</b>는 0°C 등온선 높이라 고도와 상관없이 리조트 공통값입니다. 680m 베이스보다 높으면 베이스는 비·습설이 될 수 있어요.</p>
+      <div class="twt" id="twTable"></div>
       <div class="leg">
         <span><i class="g"></i>좋음 75↑ · 단단한 설면</span>
         <span><i class="o"></i>양호 50~74 · 조금 무름</span>
@@ -886,6 +896,19 @@ function paintForecast(){
   document.getElementById('fcRange').textContent = md(first) + '~' + md(last) + ' · ' + e.days.length + '일';
 }
 
+function paintTw(){
+  const e = ELEV[curElev];
+  document.getElementById('twTable').innerHTML =
+    '<div class="twh"><span>시간대별 습구온도 Tw</span><span>' + e.m + 'm ' + e.name + '</span></div>'
+    + e.days.map(function(day){
+        const dt = iso(day.d);
+        return '<div class="tgr"><span class="td">' + md(dt) + ' ' + WD[dt.getDay()] + '</span>'
+          + day.ps.map(function(p){
+              return '<span class="tv" data-g="' + p.tier + '">' + p.tw.toFixed(1) + '°</span>';
+            }).join('') + '</div>';
+      }).join('');
+}
+
 document.querySelectorAll('.tab').forEach(function(b){
   b.addEventListener('click', function(){
     curElev = b.getAttribute('data-e');
@@ -895,6 +918,7 @@ document.querySelectorAll('.tab').forEach(function(b){
     sessionStorage.setItem('ski.elev', curElev);
     paintHero();
     paintForecast();
+    paintTw();
   });
 });
 
@@ -1116,6 +1140,7 @@ document.querySelectorAll('.tab').forEach(function(x){
 });
 paintHero();
 paintForecast();
+paintTw();
 paintRoom();
 paintYoga();
 paintLive();
