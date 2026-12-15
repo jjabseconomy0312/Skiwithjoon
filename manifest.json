@@ -1,14 +1,14 @@
 {
   "name": "스키 시즌 — 휘닉스 평창",
   "short_name": "스키 시즌",
-  "description": "휘닉스 평창 스키 시즌 — 고도별(1080·880·680m) 설질 예보, 시즌방 현황, 슬로프·셔틀·요가 시간표.",
+  "description": "휘닉스 평창 스키 시즌 — Snow-Forecast 고도별 설질 지수, 시즌방 주간 일정, 슬로프·셔틀·요가 시간표.",
   "lang": "ko",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#F7F9FC",
-  "theme_color": "#0F2537",
+  "background_color": "#EEF4FA",
+  "theme_color": "#0C2537",
   "icons": [
     {
       "src": "icon-192.png",

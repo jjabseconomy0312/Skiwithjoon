@@ -1,5 +1,5 @@
 /* 스키 시즌 — 화면은 네트워크 우선(새로 올린 판을 바로 받고), 끊기면 캐시로 연다 */
-var CACHE = 'ski-season-v4';
+var CACHE = 'ski-season-v5';
 var SHELL = [
   './',
   './index.html',
