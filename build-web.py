@@ -25,20 +25,21 @@ CANDIDATES = [
 
 HEAD_ADD = """<title>스키 시즌</title>
 <meta name="robots" content="noindex, nofollow">
-<meta name="description" content="휘닉스 평창 스키 시즌 — Snow-Forecast 고도별(1080·880·680m) 설질 지수, 시즌방 주간 일정, 슬로프·셔틀·요가 시간표">
+<meta name="description" content="휘닉스 평창 스키 시즌 — Snow-Forecast·Open-Meteo 고도별(1080·880·680m) 설질 지수, 슬로프 개장 일정, 시즌방 주간 일정, 셔틀·요가 시간표">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="스키 시즌">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">"""
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<script>window.__SKI_WEB__=true;</script>"""
 
 RELOAD_BUTTON = """    <button class="rf" type="button" onclick="location.reload()" title="페이지를 다시 엽니다">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4.2V9h-4.8"/></svg>
       새로고침
     </button>"""
 
-FOOT_ADD = """<br>설질 지수는 위 지표를 합산한 참고값<br><span class="webnote">웹판은 12.15 08:00 Snow-Forecast 발표를 담고 있어요 · 시즌방 이름은 이 브라우저에만 저장됩니다.</span></p>"""
+FOOT_ADD = """<br>설질 지수는 위 지표를 합산한 참고값<br><span class="webnote">Snow-Forecast 12.20 20:00 발표 + 모자란 날은 Open-Meteo 자동 갱신 · 시즌방 이름은 이 브라우저에만 저장됩니다.</span></p>"""
 
 CSS_ADD = """  button.rf{font-family:var(--ff);cursor:pointer;-webkit-appearance:none}
   button.rf:active{transform:scale(.97)}

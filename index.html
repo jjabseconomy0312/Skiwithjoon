@@ -7,13 +7,14 @@
 <meta name="theme-color" content="#0B2033">
 <title>스키 시즌</title>
 <meta name="robots" content="noindex, nofollow">
-<meta name="description" content="휘닉스 평창 스키 시즌 — Snow-Forecast 고도별(1080·880·680m) 설질 지수, 시즌방 주간 일정, 슬로프·셔틀·요가 시간표">
+<meta name="description" content="휘닉스 평창 스키 시즌 — Snow-Forecast·Open-Meteo 고도별(1080·880·680m) 설질 지수, 슬로프 개장 일정, 시즌방 주간 일정, 셔틀·요가 시간표">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="스키 시즌">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<script>window.__SKI_WEB__=true;</script>
 <style>
   :root{
     --bg:#EEF4FA;
@@ -32,6 +33,7 @@
     --warn:#DE452C;
     --sat:#0E7FB8;
     --sun:#D7321C;
+    --newred:#DC2626;
     --board:#0C2537;
     --board2:#123C58;
     --shadow:0 1px 2px rgba(11,33,51,.05),0 14px 30px -24px rgba(11,33,51,.55);
@@ -57,6 +59,7 @@
       --warn:#FF7A5C;
       --sat:#5AC6F2;
       --sun:#FF6B4A;
+      --newred:#FF7A5C;
       --board:#091B29;
       --board2:#0F3550;
       --shadow:0 1px 2px rgba(0,0,0,.4),0 14px 30px -24px rgba(0,0,0,.95);
@@ -101,10 +104,10 @@
   .flake{width:28px;height:28px;flex:0 0 auto;color:var(--accent);opacity:.75}
 
   /* ── block ────────────────────────────── */
-  .blk{margin:26px 0 0}
+  .blk{margin:22px 0 0}
   .bt{
     display:flex;align-items:center;gap:9px;
-    margin:0 2px 11px;
+    margin:0 2px 9px;
     font-size:15px;font-weight:800;letter-spacing:-.01em;color:var(--ink);
   }
   .bt .n{
@@ -232,6 +235,7 @@
   .d7 .ds[data-g="good"]{color:var(--good)}
   .d7 .ds[data-g="ok"]{color:var(--ok)}
   .d7 .ds[data-g="warn"]{color:var(--warn)}
+  .d7.empty{display:block;padding:18px 12px;font-size:12.5px;line-height:1.5;color:var(--ink2);word-break:keep-all}
 
   /* 설질 평가 기준 각주 */
   .note{
@@ -253,33 +257,33 @@
   .note .nrule b{color:var(--ink2);font-weight:800}
 
   /* ── 03 list rows ─────────────────────── */
-  .rows{padding:6px 18px}
+  .rows{padding:2px 14px}
   .trow{
-    display:flex;align-items:center;gap:14px;
-    padding:14px 0;border-top:1px solid var(--line2);
+    display:flex;align-items:center;gap:10px;
+    padding:6px 0;border-top:1px solid var(--line2);
   }
   .trow:first-child{border-top:0}
   .trow .rk{
-    flex:0 0 44px;font-size:14px;font-weight:800;color:var(--ink3);letter-spacing:0;
+    flex:0 0 38px;font-size:13.5px;font-weight:800;color:var(--ink3);letter-spacing:0;
     white-space:nowrap;
   }
   .trow.on .rk{color:var(--accent)}
-  .trow .rv{flex:1;min-width:0;font-size:15px;font-weight:600;letter-spacing:.01em;word-break:keep-all}
+  .trow .rv{flex:1;min-width:0;font-size:14px;font-weight:600;letter-spacing:.01em;word-break:keep-all;line-height:1.35}
   .trow .rs{font-family:var(--fn);font-size:16px;font-weight:600;white-space:nowrap;text-align:right}
   .trow .rs i{
     display:block;font-style:normal;font-family:var(--ff);
     font-size:12.5px;font-weight:600;color:var(--ink3);letter-spacing:0;margin-top:1px;
   }
   .trow .tagp{
-    flex:0 0 auto;font-size:12px;font-weight:800;color:var(--accent);
-    background:var(--accent2);border-radius:999px;padding:2px 9px;
+    flex:0 0 auto;font-size:11.5px;font-weight:800;color:var(--accent);
+    background:var(--accent2);border-radius:999px;padding:1px 8px;
   }
 
-  .ylinks{display:flex;gap:10px;padding:4px 18px 8px}
+  .ylinks{display:flex;gap:6px;padding:2px 14px 4px}
   .lnk{
-    flex:1;display:flex;align-items:center;justify-content:center;gap:7px;
-    min-height:50px;padding:12px 10px;border-radius:14px;
-    font-size:14.5px;font-weight:700;
+    flex:1;display:flex;align-items:center;justify-content:center;gap:5px;
+    min-height:44px;padding:7px 8px;border-radius:12px;
+    font-size:13.5px;font-weight:700;
     color:var(--ink);background:var(--card2);border:1px solid var(--line);
     text-decoration:none;white-space:nowrap;
     min-width:0;
@@ -288,8 +292,8 @@
   @media (prefers-color-scheme: dark){ .lnk.p{color:#04202F} }
   .lnk svg{width:16px;height:16px;flex:0 0 auto}
   .fine{
-    margin:0;padding:4px 18px 18px;
-    font-size:12.5px;line-height:1.55;color:var(--ink3);word-break:keep-all;
+    margin:0;padding:2px 14px 10px;
+    font-size:11px;line-height:1.42;color:var(--ink3);word-break:keep-all;
   }
 
   .live{display:flex;align-items:center;gap:9px;padding:0 18px 16px;font-size:13px;color:var(--ink2)}
@@ -325,6 +329,26 @@
   .lift b{color:var(--ink);font-weight:800}
   .lift em{font-style:normal;color:var(--ink3)}
 
+  /* ── 05 슬로프 개장 일정 ─────────────────── */
+  .openplan{border-top:1px solid var(--line2);padding:11px 16px 12px}
+  .oph{display:flex;align-items:baseline;gap:6px;margin:0 0 6px;font-size:13px;font-weight:800;letter-spacing:-.01em;color:var(--ink)}
+  .oph em{font-style:normal;font-weight:600;font-size:11.5px;color:var(--ink2);margin-left:auto;letter-spacing:0;white-space:nowrap}
+  .optable{width:100%;border-collapse:collapse;table-layout:fixed}
+  .optable th{font-size:11px;font-weight:800;color:var(--ink2);text-align:left;padding:0 0 4px;border-bottom:1px solid var(--line2);letter-spacing:0}
+  .optable th:first-child{width:64px}
+  .optable td{font-size:12px;line-height:1.4;padding:4px 0;border-bottom:1px solid var(--line2);vertical-align:top;word-break:keep-all;letter-spacing:0}
+  .optable tr[hidden]{display:none}
+  .optable tr:last-child td{border-bottom:0}
+  .optable td.od{font-family:var(--fn);font-size:12.5px;font-weight:700;color:var(--ink2);white-space:nowrap;letter-spacing:.01em}
+  .optable td.od i{font-style:normal;font-family:var(--ff);font-weight:700;font-size:11px;color:var(--ink2);margin-left:1px}
+  .optable .new{color:var(--newred);text-decoration:underline;text-underline-offset:2px;font-weight:700}
+  .optable .note{font-size:11px;font-weight:600;color:var(--ink2);line-height:1.4;margin-left:4px;letter-spacing:0}
+  .opempty{margin:6px 0 0;font-size:11.5px;line-height:1.45;color:var(--ink2);letter-spacing:0;word-break:keep-all}
+  .opleg{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:6px 0 0;font-size:11px;font-weight:600;color:var(--ink2);letter-spacing:0}
+  .opleg .new{color:var(--newred);text-decoration:underline;text-underline-offset:2px;font-weight:800}
+  .opsrc{margin:5px 0 0;font-size:10.5px;line-height:1.5;color:var(--ink2);letter-spacing:0;word-break:keep-all}
+  .opsrc a{color:inherit}
+
   /* ── 05 셔틀 ───────────────────────────── */
   .board{
     background:linear-gradient(150deg,var(--board) 0%,var(--board2) 100%);
@@ -332,26 +356,26 @@
     box-shadow:0 16px 32px -26px rgba(8,28,45,.9);
   }
   .bcols{display:flex}
-  .bc{flex:1;min-width:0;padding:22px 20px 18px}
+  .bc{flex:1;min-width:0;padding:10px 14px 9px}
   .bc+.bc{border-left:1px solid rgba(255,255,255,.13)}
-  .bl{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:#9DC8E4;letter-spacing:0}
-  .bl svg{width:13px;height:13px;flex:0 0 auto}
-  .bb{display:flex;align-items:baseline;gap:8px;margin-top:9px}
-  .bb b{font-family:var(--fn);font-size:40px;font-weight:600;line-height:1;letter-spacing:-.01em}
+  .bl{display:flex;align-items:center;gap:5px;font-size:12.5px;font-weight:700;color:#9DC8E4;letter-spacing:0}
+  .bl svg{width:12px;height:12px;flex:0 0 auto}
+  .bb{display:flex;align-items:baseline;gap:6px;margin-top:4px}
+  .bb b{font-family:var(--fn);font-size:32px;font-weight:600;line-height:1;letter-spacing:-.01em}
   .bb .flag{
-    font-size:12px;font-weight:800;color:#04202F;background:#5FCBF5;
-    border-radius:6px;padding:1px 8px;line-height:1.6;white-space:nowrap;flex:0 0 auto;
+    font-size:11px;font-weight:800;color:#04202F;background:#5FCBF5;
+    border-radius:5px;padding:1px 6px;line-height:1.5;white-space:nowrap;flex:0 0 auto;
   }
-  .bs{font-size:13px;color:#A9CFE6;margin-top:5px;font-weight:500;letter-spacing:0}
+  .bs{font-size:12px;color:#A9CFE6;margin-top:2px;font-weight:500;letter-spacing:0;line-height:1.4}
   .bsum{
-    margin:0;padding:16px 20px 18px;border-top:1px solid rgba(255,255,255,.13);
-    font-size:13.5px;line-height:1.65;color:#BCD9EC;word-break:keep-all;
+    margin:0;padding:8px 14px 9px;border-top:1px solid rgba(255,255,255,.13);
+    font-size:12px;line-height:1.45;color:#BCD9EC;word-break:keep-all;
   }
   .bsum b{color:#fff;font-weight:700}
   details.btable{border-top:1px solid rgba(255,255,255,.13)}
   details.btable>summary{
     list-style:none;cursor:pointer;display:flex;align-items:center;gap:9px;
-    padding:16px 20px;font-size:13.5px;font-weight:700;color:#BCD9EC;
+    min-height:44px;padding:9px 14px;font-size:12.5px;font-weight:700;color:#BCD9EC;
   }
   details.btable>summary::-webkit-details-marker{display:none}
   details.btable>summary .cnt{
@@ -363,16 +387,16 @@
   }
   details.btable[open]>summary .ar{transform:rotate(45deg);top:1px}
   .srow{
-    display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:center;
-    padding:11px 20px;font-size:15px;
+    display:grid;grid-template-columns:1fr 1fr auto;gap:6px;align-items:center;
+    padding:5px 14px;font-size:13px;line-height:1.35;
   }
   .srow.hd{
-    font-size:12px;letter-spacing:.02em;color:#8FBBD8;font-weight:700;
-    padding-top:4px;padding-bottom:8px;
+    font-size:11px;letter-spacing:.02em;color:#8FBBD8;font-weight:700;
+    padding-top:1px;padding-bottom:4px;
   }
-  .srow .t{font-family:var(--fn);font-size:17px;font-weight:600;letter-spacing:.02em;color:#EAF6FF}
+  .srow .t{font-family:var(--fn);font-size:15px;font-weight:600;letter-spacing:.02em;color:#EAF6FF}
   .srow .tag{
-    font-size:12px;font-weight:800;text-align:center;border-radius:6px;padding:2px 8px;white-space:nowrap;
+    font-size:11px;font-weight:800;text-align:center;border-radius:5px;padding:1px 6px;white-space:nowrap;
     color:#B7D6E9;background:rgba(255,255,255,.09);
   }
   .srow .tag.we{color:#04202F;background:#7FD3F3}
@@ -380,12 +404,12 @@
   .srow.hit .t{color:#8FE0FF}
   .srow.off{opacity:.38}
   .srow.gap{
-    display:block;font-size:12.5px;color:#F0C766;padding:9px 20px;
+    display:block;font-size:11.5px;line-height:1.35;color:#F0C766;padding:4px 14px;
     background:repeating-linear-gradient(135deg,transparent,transparent 6px,rgba(240,199,102,.09) 6px,rgba(240,199,102,.09) 12px);
   }
   .tnote{
-    margin:0;padding:12px 20px 16px;border-top:1px solid rgba(255,255,255,.13);
-    font-size:12.5px;line-height:1.6;color:#8FBBD8;letter-spacing:0;
+    margin:0;padding:7px 14px 9px;border-top:1px solid rgba(255,255,255,.13);
+    font-size:11px;line-height:1.45;color:#8FBBD8;letter-spacing:0;
   }
 
   /* ── 계산 기준 (접기) ──────────────────── */
@@ -515,14 +539,14 @@
     .d7 .dd{width:14px;height:14px}
     .d7 .dc{font-size:11.5px}
     .twpill{font-size:10.5px;padding:2px 7px}
-    .bb b{font-size:34px}
-    .bc{padding:20px 16px 16px}
-    .srow{padding:11px 16px;gap:8px}
-    .srow .t{font-size:16px}
-    .trow{gap:10px}
-    .trow .rk{flex:0 0 36px}
-    .trow .rv{font-size:14.5px}
-    .lnk{font-size:13.5px;gap:5px}
+    .bb b{font-size:29px}
+    .bc{padding:9px 12px 8px}
+    .srow{padding:5px 12px;gap:5px}
+    .srow .t{font-size:14.5px}
+    .trow{gap:8px}
+    .trow .rk{flex:0 0 32px}
+    .trow .rv{font-size:13.5px}
+    .lnk{font-size:13px;gap:4px}
     .lnk svg{width:14px;height:14px}
   }
   @media (max-width:340px){
@@ -549,7 +573,7 @@
     </svg>
   </header>
   <p class="sub">호텔어라운드 평창 · 스키하우스까지 차 3분</p>
-  <p class="stamp">12.15(화) 08:00 발표 · Snow-Forecast.com · 고도 1080/880/680m</p>
+  <p class="stamp" id="stamp">12.20(일) 20:00 발표 · Snow-Forecast.com · 고도 1080/880/680m</p>
 
   <!-- 01 오늘 날씨 ‖ 02 설질 주간 -->
   <section class="blk">
@@ -580,7 +604,7 @@
       </div>
 
       <div class="col">
-        <h2 class="bt2"><span class="n">02</span>설질 주간<em id="sigrange">12.15~12.20</em></h2>
+        <h2 class="bt2"><span class="n">02</span>설질 주간<em id="sigrange">12.20~12.26</em></h2>
         <div class="card d7c" id="d7list"></div>
       </div>
 
@@ -597,7 +621,7 @@
       <span class="nt"><i class="g"></i><b>좋음 75↑</b><em>Tw −2.5°↓</em>단단한 설면</span>
       <span class="nt"><i class="o"></i><b>양호 50~74</b><em>Tw −2.5~0°</em>오후엔 조금 무름</span>
       <span class="nt"><i class="w"></i><b>주의 49↓</b><em>Tw 0°↑</em>습설 · 비·강풍이면 빙판</span>
-      <span class="nrule"><b>설질 지수</b>는 습구온도(Tw)로 등급을 정하고 신설·강풍·빙결고도로 점수를 가감합니다. 습구온도·신설·빙결은 맨 아래 <b>날짜별 지표</b>에.<br><b>다음 눈</b> 12/16(수) 오후~밤 4cm · 12/17(목) 아침 1~2cm. 목 강풍·한파 뒤 금~일 맑고 건조, 최상 설질.<br><b>* 12/21(월)</b>은 Open-Meteo(평창 37.58, 128.32) 예보.</span>
+      <span class="nrule"><b>설질 지수</b>는 습구온도(Tw)로 등급을 정하고 신설·강풍·빙결고도로 점수를 가감합니다. 습구온도·신설·빙결은 맨 아래 <b>날짜별 지표</b>에.<br><span id="nextsnow"><b>다음 눈</b> 12/25(금) 1~2cm</span><br><span id="omsrc"><b>* 12/26(토)</b>은 Open-Meteo(평창 37.58, 128.32) 예보.</span></span>
     </p>
   </section>
 
@@ -613,8 +637,9 @@
       <div class="rlist" id="rlist"></div>
       <div class="rfoot">
         <p class="rnote" id="roomHint">날짜를 눌러 이름을 고칠 수 있어요</p>
-        <a class="rlink" href="https://script.google.com/macros/s/AKfycbzW8NTzjFClxBLWNn4u5XOF-Ivaep70RKp9WHemKSP6Hr7ZriLDfe-dZKSaQfu8CXGa/exec">
-          출석부 열기
+        <button class="rlink" type="button" id="roomSync" style="border:0;cursor:pointer;font-family:var(--ff)">↻ 새로고침</button>
+        <a class="rlink" href="https://docs.google.com/spreadsheets/d/17XHTR0WevqbvwINbstmhU1qHg9RI_vxH/edit">
+          시트 열기
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 16 16 8M9.5 8H16v6.5"/></svg>
         </a>
       </div>
@@ -674,6 +699,24 @@
       <div class="slope"><span class="sn"><b>호크</b><i>중급 · 643m</i></span><span class="st">주·야</span></div>
       <div class="slope"><span class="sn"><b>챔피온</b><i>상급 · 960m</i></span><span class="st">~15:50 · ~21:50</span></div>
       <p class="lift"><b>리프트 5기</b> 스패로우 · 도도(주간만) · 호크<br>콘돌 ~15:50 / ~21:50 · 곤돌라 ~15:40 / ~21:40<br><em>정설 16:00~18:00에는 슬로프를 정비하고 리프트가 서지 않아요. 기준 2026-12-13(일) · 휘닉스 스노우파크 공식</em></p>
+
+      <div class="openplan">
+        <h3 class="oph">📅 슬로프 개장 일정<em>오늘 이후 추가 개장</em></h3>
+        <table class="optable" aria-label="오늘 이후 슬로프 추가 개장 일정">
+          <thead><tr><th>날짜</th><th>추가 개장 슬로프</th></tr></thead>
+          <tbody>
+            <tr data-d="2026-12-24"><td class="od">12.24<i>(목)</i></td><td><span class="new">펭귄 · 환타지 · 파노라마</span><span class="note">펭귄·환타지는 여건 충족 시 조기 오픈 · 리프트 펭귄·이글 추가</span></td></tr>
+            <tr data-d="2026-12-31"><td class="od">12.31<i>(목)</i></td><td><span class="new">디지 · 파라다이스</span></td></tr>
+            <tr data-d="2027-01-09"><td class="od">01.09<i>(토)</i></td><td><span class="new">호크2 · 익스트림 파크</span></td></tr>
+            <tr data-d="2027-01-16"><td class="od">01.16<i>(토)</i></td><td><span class="new">키위 · SS · 듀크 · 마스터즈</span><span class="note">리프트 팔콘 추가</span></td></tr>
+            <tr data-d="2027-01-23"><td class="od">01.23<i>(토)</i></td><td><span class="new">모글 · 밸리</span></td></tr>
+            <tr data-d="2027-01-30"><td class="od">01.30<i>(토)</i></td><td><span class="new">하프파이프</span></td></tr>
+          </tbody>
+        </table>
+        <p class="opempty" id="opempty" hidden></p>
+        <p class="opleg"><span class="new">빨간 밑줄</span> = 추가 개장</p>
+        <p class="opsrc">출처: 휘닉스 평창 공식 공지 「26/27 휘닉스 스노우 파크 운영 시간 및 슬로프/리프트 운영 안내」(phoenixhnr.co.kr/page/customer/notice/14515) · 2026.12.20 확인. 이미 개장한 슬로프와 지난 날짜는 빼고 오늘 이후 신규 추가 개장분만 보여요. 기상·현장 상황에 따라 변경될 수 있고, 도도는 펭귄 오픈 시 강습 전용.</p>
+      </div>
 
       <div class="cam">
         <div class="camh">CCTV <i>실시간</i></div>
@@ -739,7 +782,7 @@
       <p>
         <b>습구온도(Tw)</b>는 기온·습도에서 Stull(2011) 근사식으로 계산합니다. 오전·오후 중 Tw가 가장 높은 시간대로 그날 등급을 정하고,
         신설이 쌓이면 오르고 바람 15km/h 이상·빙결고도 900m 이상이면 깎습니다. 점수는 등급 밴드 안에서만 움직입니다.
-        기온·체감·습도·신설은 <b>Snow-Forecast.com</b>(2026.12.15 08:00 발표), 빙결고도는 0°C 등온선 높이라 고도 공통값입니다.
+        기온·체감·습도·신설은 <span id="basissrc"><b>Snow-Forecast.com</b>(2026.12.20 20:00 발표), 빙결고도는 0°C 등온선 높이라 고도 공통값입니다.</span>
       </p>
       <div class="drow hd">
         <span>날짜</span><span>Tw</span><span>신설 · 빙결</span><span class="sc">점수</span>
@@ -754,7 +797,7 @@
   </details>
 
   <footer class="ft">
-    <p><span class="al">Snow-Forecast</span> · <a href="https://www.snow-forecast.com/resorts/Bokwang-Phoenix-Park/6day/top">Snow-Forecast.com</a> · <a href="https://www.phoenixhnr.co.kr/">휘닉스 스노우파크</a><br>설질 지수는 위 지표를 합산한 참고값<br><span class="webnote">웹판은 12.15 08:00 Snow-Forecast 발표를 담고 있어요 · 시즌방 이름은 이 브라우저에만 저장됩니다.</span></p>
+    <p><span class="al">Snow-Forecast</span> · <a href="https://www.snow-forecast.com/resorts/Bokwang-Phoenix-Park/6day/top">Snow-Forecast.com</a> · <a href="https://www.phoenixhnr.co.kr/">휘닉스 스노우파크</a><br>설질 지수는 위 지표를 합산한 참고값<br><span class="webnote">Snow-Forecast 12.20 20:00 발표 + 모자란 날은 Open-Meteo 자동 갱신 · 시즌방 이름은 이 브라우저에만 저장됩니다.</span></p>
     <button class="rf" type="button" onclick="location.reload()" title="페이지를 다시 엽니다">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4.2V9h-4.8"/></svg>
       새로고침
@@ -765,7 +808,8 @@
 <script>
 /* ═══════════════════════════════════════════════════════════════
    설질 지표 — Snow-Forecast.com (PyeongChang-Bokwang Phoenix Park,
-   2026.12.15 08:00 발표 · 12/15 화 ~ 12/20 일 · 고도 1080/880/680m)
+   2026.12.20(일) 20:00 발표 · 12/20 밤 ~ 12/25 밤 · 고도 1080/880/680m)
+   + 12/26(토) Open-Meteo 보완, 매일 `api/weather`(Open-Meteo)로 오늘부터 7일 창 갱신
    - 습구온도 Tw: Stull(2011) 공식, 시간대(오전·오후·밤) 최고기온+습도
    - 등급: Tw > 0 = 주의 / -2.5 < Tw ≤ 0 = 양호 / Tw ≤ -2.5 = 좋음
    - 지수: 등급 밴드 안에서 신설(+), 바람 15km/h↑(−), 빙결고도 900m↑(−)
@@ -790,54 +834,46 @@ const ICONS = {
 /* Snow-Forecast 날씨 이름 → 화면 글자·아이콘 */
 const WXD = {
   'light snow':  {c:'약한 눈',    ic:'snow'},
+  'snow':        {c:'눈',         ic:'snow'},
   'snow shwrs':  {c:'소낙눈',     ic:'flurry'},
+  'rain':        {c:'비',         ic:'rain'},
   'cloudy':      {c:'흐림',       ic:'cloud'},
   'some clouds': {c:'구름조금',   ic:'partly'},
   'clear':       {c:'맑음',       ic:'sun'}
 };
 
-/* 0°C 등온선(빙결고도) — 고도 공통, 6일 × 오전·오후·밤 */
-const FREEZE = [
-  [550, 750, 500],
-  [700, 900, 1000],
-  [750, 550, 350],
-  [0, 400, 0],
-  [0, 300, 0],
-  [0, 650, 0],
-  [103, 515, 138]
-];
-
-/* 한 칸 = [오전|오후|밤, 날씨, 최고°, 최저°, 체감°, 습도%, 신설cm, 풍속km/h] */
+/* 26/27 Snow-Forecast.com — 12.20(일) 20:00 발표(12/20 밤~12/25 밤), 12/26은 Open-Meteo 보완(om:true)
+   한 칸 = [오전|오후|밤, 날씨, 최고°, 최저°, 체감°, 습도%, 신설cm, 풍속km/h, 빙결고도m] */
+const SF_META = { label:'12.20(일) 20:00 발표', date:'2026-12-20', name:'Snow-Forecast.com' };
 const SF = {
   top: {m:1080, name:'정상', days:[
-    ['2026-12-15', [['AM','light snow', -3,-3, -8, 83, 0], ['PM','light snow', -2,-3, -7, 88, 0], ['N','cloudy', -2,-3, -6, 91, 0]]],
-    ['2026-12-16', [['AM','light snow', -1,-2, -6, 91, 0], ['PM','light snow', -1,-1, -5, 96, 1], ['N','light snow', 0,-1, -4, 98, 3]]],
-    ['2026-12-17', [['AM','light snow', -2,-4, -12, 99, 2], ['PM','snow shwrs', -4,-5, -14, 95, 0], ['N','some clouds', -5,-6, -16, 83, 0]]],
-    ['2026-12-18', [['AM','some clouds', -4,-5, -14, 39, 0, 0], ['PM','cloudy', -5,-5, -12, 46, 0, 20], ['N','some clouds', -5,-7, -15, 37, 0, 20]]],
-    ['2026-12-19', [['AM','clear', -6,-7, -15, 36, 0, 25], ['PM','some clouds', -5,-5, -10, 22, 0, 15], ['N','cloudy', -5,-6, -8, 47, 0, 5]]],
-    ['2026-12-20', [['AM','some clouds', -4,-5, -8, 48, 0, 5], ['PM','cloudy', -4,-4, -8, 65, 0, 5], ['N','cloudy', -5,-5, -10, 96, 0, 15]]],
-    ['2026-12-21', [['AM','some clouds', -5,-8, -11, 86, 0], ['PM','clear', -3,-5, -9, 56, 0], ['N','clear', -6,-13, -17, 60, 0]], true]
+      ['2026-12-20', [['N','snow shwrs',-5,-8,-15,82,0,10,0]]],
+      ['2026-12-21', [['AM','clear',-7,-8,-16,58,0,25,0],['PM','some clouds',-6,-6,-14,83,0,25,350],['N','some clouds',-6,-6,-14,91,0,25,0]]],
+      ['2026-12-22', [['AM','cloudy',-4,-5,-11,74,0,15,0],['PM','some clouds',-4,-4,-10,68,0,15,550],['N','some clouds',-3,-4,-10,58,0,20,0]]],
+      ['2026-12-23', [['AM','cloudy',-2,-3,-8,81,0,15,550],['PM','cloudy',-2,-2,-7,69,0,20,850],['N','some clouds',0,-2,-8,65,0,25,550]]],
+      ['2026-12-24', [['AM','some clouds',3,1,-2,32,0,10,1700],['PM','cloudy',3,1,-2,23,0,5,1650],['N','light snow',0,-3,-9,43,0,15,950]]],
+      ['2026-12-25', [['AM','light snow',-4,-4,-9,79,0,10,500],['PM','snow shwrs',-5,-6,-12,92,0,15,450],['N','light snow',-7,-13,-20,96,1,20,0]]],
+      ['2026-12-26', [['AM','clear',-16,-19,-24,46,0,14,-308],['PM','clear',-14,-15,-21,22,0,19,-148],['N','clear',-16,-19,-23,34,0,17,-383]], true]
   ]},
   mid: {m:880, name:'중단', days:[
-    ['2026-12-15', [['AM','light snow', -1,-2, -7, 82, 0], ['PM','light snow', -1,-2, -5, 84, 0], ['N','cloudy', -1,-2, -4, 90, 0]]],
-    ['2026-12-16', [['AM','light snow', 0,-1, -4, 89, 0], ['PM','light snow', 0, 0, -3, 96, 1], ['N','light snow', 1, 0, -3, 99, 3]]],
-    ['2026-12-17', [['AM','light snow', -1,-2, -9, 99, 1], ['PM','snow shwrs', -3,-4, -12, 93, 0], ['N','some clouds', -4,-5, -14, 84, 0]]],
-    ['2026-12-18', [['AM','some clouds', -3,-4, -11, 47, 0], ['PM','cloudy', -3,-4, -10, 48, 0], ['N','some clouds', -4,-7, -14, 48, 0]]],
-    ['2026-12-19', [['AM','clear', -5,-6, -12, 42, 0], ['PM','some clouds', -3,-5, -5, 26, 0], ['N','cloudy', -5,-5, -5, 54, 0]]],
-    ['2026-12-20', [['AM','some clouds', -2,-5, -8, 56, 0], ['PM','cloudy', -2,-4, -6, 63, 0], ['N','cloudy', -4,-4, -8, 95, 0]]],
-    ['2026-12-21', [['AM','some clouds', -4,-7, -10, 86, 0], ['PM','clear', -2,-4, -8, 57, 0], ['N','clear', -5,-12, -16, 60, 0]], true]
+      ['2026-12-20', [['N','snow shwrs',-4,-7,-13,81,0,10,0]]],
+      ['2026-12-21', [['AM','clear',-5,-6,-12,56,0,20,0],['PM','some clouds',-5,-5,-12,77,0,20,350],['N','some clouds',-4,-5,-11,91,0,20,0]]],
+      ['2026-12-22', [['AM','cloudy',-3,-4,-9,76,0,15,0],['PM','some clouds',-2,-3,-8,68,0,15,550],['N','some clouds',-2,-3,-8,65,0,15,0]]],
+      ['2026-12-23', [['AM','cloudy',0,-2,-6,81,0,10,550],['PM','cloudy',0,-1,-6,69,0,15,850],['N','some clouds',0,-1,-6,71,0,20,550]]],
+      ['2026-12-24', [['AM','some clouds',4,1,-1,44,0,5,1700],['PM','cloudy',4,1,-2,31,0,5,1650],['N','light snow',0,-2,-7,50,0,10,950]]],
+      ['2026-12-25', [['AM','light snow',-2,-3,-8,82,0,10,500],['PM','snow shwrs',-3,-4,-9,88,0,15,450],['N','light snow',-6,-11,-17,93,2,15,0]]],
+      ['2026-12-26', [['AM','clear',-15,-18,-23,46,0,14,-308],['PM','clear',-13,-14,-20,22,0,19,-148],['N','clear',-14,-17,-22,34,0,17,-383]], true]
   ]},
   bot: {m:680, name:'베이스', days:[
-    ['2026-12-15', [['AM','light snow', 1,-1, -5, 81, 0], ['PM','cloudy', 1,-1, -4, 81, 0], ['N','cloudy', -1,-2, -4, 90, 0]]],
-    ['2026-12-16', [['AM','light snow', 1,0, -2, 88, 0], ['PM','light snow', 1,1, -2, 96, 1], ['N','light snow', 1,0, -2, 99, 3]]],
-    ['2026-12-17', [['AM','light snow', 0,-1, -7, 100, 1], ['PM','snow shwrs', -1,-3, -10, 92, 0], ['N','some clouds', -2,-5, -12, 85, 0]]],
-    ['2026-12-18', [['AM','some clouds', -2,-4, -10, 55, 0], ['PM','cloudy', -2,-5, -10, 49, 0], ['N','some clouds', -5,-7, -13, 58, 0]]],
-    ['2026-12-19', [['AM','clear', -3,-6, -11, 48, 0], ['PM','some clouds', -2,-6, -6, 30, 0], ['N','cloudy', -5,-6, -6, 60, 0]]],
-    ['2026-12-20', [['AM','some clouds', -1,-4, -6, 64, 0], ['PM','cloudy', 0,-4, -4, 60, 0], ['N','cloudy', -3,-4, -7, 95, 0]]],
-    ['2026-12-21', [['AM','some clouds', -2,-6, -8, 86, 0], ['PM','clear', 0,-2, -7, 57, 0], ['N','clear', -4,-11, -15, 61, 0]], true]
-  ]}
+      ['2026-12-20', [['N','snow shwrs',-3,-7,-12,81,0,10,0]]],
+      ['2026-12-21', [['AM','clear',-2,-5,-10,54,0,15,0],['PM','some clouds',-2,-4,-10,72,0,20,350],['N','some clouds',-4,-5,-10,91,0,15,0]]],
+      ['2026-12-22', [['AM','cloudy',-1,-3,-7,79,0,10,0],['PM','some clouds',-1,-3,-7,68,0,10,550],['N','some clouds',-2,-4,-8,72,0,10,0]]],
+      ['2026-12-23', [['AM','cloudy',2,-1,-4,80,0,10,550],['PM','cloudy',2,-1,-5,68,0,10,850],['N','some clouds',-1,-2,-7,77,0,15,550]]],
+      ['2026-12-24', [['AM','some clouds',4,-1,-3,56,0,5,1700],['PM','cloudy',4,0,-2,38,0,5,1650],['N','light snow',0,-1,-4,57,0,5,950]]],
+      ['2026-12-25', [['AM','light snow',0,-1,-4,85,0,10,500],['PM','some clouds',-1,-3,-7,84,0,15,450],['N','light snow',-4,-9,-14,91,2,15,0]]],
+      ['2026-12-26', [['AM','clear',-14,-16,-21,46,0,14,-308],['PM','clear',-12,-13,-19,23,0,19,-148],['N','clear',-13,-16,-21,35,0,17,-383]], true]
+  ]},
 };
-
 const WD = '일월화수목금토';
 /* 주말 행 표시 — 토(6) 파랑 · 일(0) 빨강 */
 function wkCls(dow){ return dow === 6 ? ' sat' : (dow === 0 ? ' sun' : ''); }
@@ -866,27 +902,60 @@ function assess(tMax, rh, snow, wind, freeze){
 }
 
 /* 계산값 붙이기 — 날짜별 대표(낮 중 Tw가 가장 높은 시간대) 등급 */
-Object.keys(SF).forEach(function(k){
-  const e = SF[k];
-  e.days = e.days.map(function(d, di){
-    const ps = d[1].map(function(p, pi){
-      const fr = FREEZE[di][pi];
-      const a = assess(p[2], p[5], p[6], p[7] || 0, fr);
-      return {pn:p[0], wx:p[1], tMax:p[2], tMin:p[3], feels:p[4], rh:p[5],
-              snow:p[6], wind:p[7] || 0, freeze:fr, tw:a.tw, tier:a.tier, score:a.score};
-    });
-    const rep = ps[0].tw >= ps[1].tw ? ps[0] : ps[1];
-    return {
-      d: d[0], om: !!d[2], ps: ps, rep: rep, hi: Math.max(ps[0].tMax, ps[1].tMax, ps[2].tMax),
-      lo: Math.min(ps[0].tMin, ps[1].tMin, ps[2].tMin),
-      snow: ps[0].snow + ps[1].snow + ps[2].snow,
-      fmin: Math.min(ps[0].freeze, ps[1].freeze, ps[2].freeze)
-    };
+function prepDay(d){
+  const ps = d[1].map(function(p){
+    const snow = p[6] || 0, wind = p[7] || 0, fr = Math.max(0, p[8] || 0);
+    const a = assess(p[2], p[5], snow, wind, fr);
+    return {pn:p[0], wx:p[1], tMax:p[2], tMin:p[3], feels:p[4], rh:p[5],
+            snow:snow, wind:wind, freeze:fr, tw:a.tw, tier:a.tier, score:a.score};
   });
-});
+  const daySlots = ps.filter(function(x){ return x.pn === 'AM' || x.pn === 'PM'; });
+  const pool = daySlots.length ? daySlots : ps;
+  let rep = pool[0];
+  for (let i = 1; i < pool.length; i++){ if (pool[i].tw > rep.tw) rep = pool[i]; }
+  return {
+    d: d[0], om: !!d[2], ps: ps, rep: rep,
+    hi: Math.max.apply(null, ps.map(function(x){ return x.tMax; })),
+    lo: Math.min.apply(null, ps.map(function(x){ return x.tMin; })),
+    snow: Math.round(ps.reduce(function(s, x){ return s + x.snow; }, 0) * 10) / 10,
+    fmin: Math.min.apply(null, ps.map(function(x){ return x.freeze; }))
+  };
+}
+function prepDataset(ds){
+  Object.keys(ds).forEach(function(k){
+    if (ds[k] && ds[k].days) ds[k].days = ds[k].days.map(prepDay);
+  });
+  return ds;
+}
+prepDataset(SF);
 
-const today = new Date();
+/* KST 날짜 기준 오늘(자정) — 기기 시간대와 무관하게 한국 날짜로 굴러가게 */
+function kstToday(){
+  const k = new Date(Date.now() + 9 * 3600 * 1000);
+  return new Date(k.getUTCFullYear(), k.getUTCMonth(), k.getUTCDate());
+}
+let today = kstToday();
 let alt = 'mid';   /* 기본 880m 중단 */
+
+/* ── 롤링 7일 창: 오늘(KST)부터 7일만, 지나간 날은 자동 제외 ── */
+function daysFor(k){
+  const tk = isoOf(today);
+  const sf = SF[k].days.filter(function(x){ return x.d >= tk; });
+  const lv = (LIVE && LIVE[k]) ? LIVE[k].days.filter(function(x){ return x.d >= tk; }) : [];
+  if (sf.length && SF_META.date === tk){
+    /* 오늘 발표된 Snow-Forecast가 있으면 그걸 우선, 모자란 꼬리 날짜만 Open-Meteo로 채움 */
+    const out = sf.slice(0, 7);
+    if (out.length < 7 && lv.length){
+      const last = out[out.length - 1].d;
+      for (let i = 0; i < lv.length && out.length < 7; i++){
+        if (lv[i].d > last) out.push(lv[i]);
+      }
+    }
+    return {days: out, live: false};
+  }
+  if (lv.length) return {days: lv.slice(0, 7), live: true};
+  return {days: sf.slice(0, 7), live: false};
+}
 
 /* ── 01 오늘 날씨 + 02 설질 주간 ─────────── */
 function whyText(p){
@@ -898,9 +967,47 @@ function whyText(p){
 }
 
 function buildSignal(){
-  const e = SF[alt];
-  const t = e.days.filter(function(x){ return sameDay(isoDay(x.d), today); })[0];
-  const ref = t || e.days[0];
+  const res = daysFor(alt);
+  const days = res.days;
+  const d7 = document.getElementById('d7list');
+  const stamp = document.getElementById('stamp');
+  const omsrc = document.getElementById('omsrc');
+  const nextsnow = document.getElementById('nextsnow');
+  const basissrc = document.getElementById('basissrc');
+
+  /* 머리말 발표 시각 · 출처 */
+  const liveSrc = LIVE_SOURCE || 'Open-Meteo';
+  if (stamp){
+    stamp.textContent = (res.live && LIVE_LABEL)
+      ? md(today) + '(' + WD[today.getDay()] + ') ' + LIVE_LABEL + ' · ' + liveSrc + ' · 고도 1080/880/680m'
+      : SF_META.label + ' · Snow-Forecast.com · 고도 1080/880/680m';
+  }
+  if (basissrc){
+    basissrc.innerHTML = (res.live && LIVE_LABEL)
+      ? '기온·체감·습도·신설·빙결고도는 <b>' + liveSrc + '</b>(평창 37.58, 128.32, ' + LIVE_LABEL + ') 예보입니다.'
+      : '기온·체감·습도·신설은 <b>Snow-Forecast.com</b>(' + SF_META.label + '), 빙결고도는 0°C 등온선 높이라 고도 공통값입니다.';
+  }
+
+  if (!days.length){
+    ['nTemp','nHi','nLo','nCond','nFeel','nRh','nFreeze','nSnow','nowtw'].forEach(function(id){
+      document.getElementById(id).textContent = '–';
+    });
+    document.getElementById('nCond').textContent = '예보 없음';
+    document.getElementById('sig').setAttribute('datag', 'warn');
+    document.getElementById('sigword').textContent = '예보 없음';
+    document.getElementById('sigscore').textContent = '–';
+    document.getElementById('sigwhy').textContent = '예보 기간이 지났어요. 새로고침으로 최신 예보를 받아 주세요.';
+    d7.innerHTML = '<div class="d7 empty">예보 기간이 지났어요. 새로고침으로 최신 예보를 받아 주세요.</div>';
+    document.getElementById('drows').innerHTML = '';
+    document.getElementById('prows').innerHTML = '';
+    document.getElementById('sigrange').textContent = '–';
+    if (omsrc) omsrc.innerHTML = '';
+    if (nextsnow) nextsnow.innerHTML = '';
+    return;
+  }
+
+  const t = days.filter(function(x){ return sameDay(isoDay(x.d), today); })[0];
+  const ref = t || days[0];
   const p = ref.rep;
   const box = document.getElementById('sig');
 
@@ -919,9 +1026,9 @@ function buildSignal(){
   document.getElementById('sigscore').textContent = p.score + '점';
   document.getElementById('sigwhy').textContent = t
     ? whyText(p)
-    : '예보 기간이 지났어요. 새로고침으로 최신 예보를 받아 주세요.';
+    : '오늘 예보가 없어 가장 가까운 날 예보를 보여줘요.';
 
-  document.getElementById('d7list').innerHTML = e.days.map(function(x){
+  d7.innerHTML = days.map(function(x){
     const dt = isoDay(x.d);
     const on = sameDay(dt, today);
     const lab = on
@@ -937,7 +1044,7 @@ function buildSignal(){
       + '</div>';
   }).join('');
 
-  document.getElementById('drows').innerHTML = e.days.map(function(x){
+  document.getElementById('drows').innerHTML = days.map(function(x){
     const dt = isoDay(x.d);
     return '<div class="drow">'
       + '<span>' + md(dt) + ' ' + WD[dt.getDay()] + (x.om ? '*' : '') + '</span>'
@@ -947,16 +1054,137 @@ function buildSignal(){
       + '</div>';
   }).join('');
 
-  document.getElementById('prows').innerHTML = e.days.map(function(x){
+  function pcell(x, pn){
+    const s = x.ps.filter(function(q){ return q.pn === pn; })[0];
+    return '<span>' + (s ? s.feels + '°<i>' + s.rh + '%</i>' : '–') + '</span>';
+  }
+  document.getElementById('prows').innerHTML = days.map(function(x){
     const dt = isoDay(x.d);
     return '<div class="prow">'
       + '<span>' + md(dt) + ' ' + WD[dt.getDay()] + '</span>'
-      + x.ps.map(function(p){ return '<span>' + p.feels + '°<i>' + p.rh + '%</i></span>'; }).join('')
+      + pcell(x, 'AM') + pcell(x, 'PM') + pcell(x, 'N')
       + '</div>';
   }).join('');
 
-  const first = isoDay(e.days[0].d), last = isoDay(e.days[e.days.length-1].d);
+  const first = isoDay(days[0].d), last = isoDay(days[days.length - 1].d);
   document.getElementById('sigrange').textContent = md(first) + '~' + md(last);
+
+  /* Open-Meteo 보완 날짜(*) 안내 */
+  if (omsrc){
+    const omName = res.live ? liveSrc : 'Open-Meteo';
+    const omDays = days.filter(function(x){ return x.om; });
+    if (!omDays.length) omsrc.innerHTML = '';
+    else if (omDays.length === days.length) omsrc.innerHTML = '<b>* 표시 날짜 전체</b>는 ' + omName + '(평창 37.58, 128.32) 예보.';
+    else omsrc.innerHTML = '<b>* ' + omDays.map(function(x){ const dt = isoDay(x.d); return md(dt) + '(' + WD[dt.getDay()] + ')'; }).join(' · ') + '</b>은 ' + omName + '(평창 37.58, 128.32) 예보.';
+  }
+  /* 다음 눈 — 표시 중인 날짜 중 첫 신설 */
+  if (nextsnow){
+    let ns = null;
+    for (let i = 0; i < days.length; i++){ if (days[i].snow > 0){ ns = days[i]; break; } }
+    if (ns){
+      const dt = isoDay(ns.d);
+      nextsnow.innerHTML = '<b>다음 눈</b> ' + md(dt) + '(' + WD[dt.getDay()] + ') ' + ns.snow + 'cm';
+    } else {
+      nextsnow.innerHTML = '<b>다음 눈</b> 표시 기간 내 신설 예보 없음';
+    }
+  }
+}
+
+/* ── Open-Meteo 실시간 보완 (오늘부터 7일 유지) ─────────────
+   미니앱은 백엔드(api/weather)가 고도 1080/880/680m 세 지점을 받아 오고,
+   GitHub Pages 웹판(window.__SKI_WEB__)은 Open-Meteo를 직접 부릅니다. */
+const OM_URL = 'https://api.open-meteo.com/v1/forecast?latitude=37.58,37.58,37.58&longitude=128.32,128.32,128.32&elevation=1080,880,680&hourly=temperature_2m,relative_humidity_2m,apparent_temperature,snowfall,wind_speed_10m,weather_code,freezing_level_height&daily=weather_code,temperature_2m_max,temperature_2m_min,snowfall_sum,wind_speed_10m_max&timezone=Asia%2FSeoul&forecast_days=7&wind_speed_unit=kmh';
+const OM_ELEV = {1080:'top', 880:'mid', 680:'bot'};
+const OM_NAME = {top:'정상', mid:'중단', bot:'베이스'};
+const WX_ORDER = ['snow shwrs','snow','light snow','rain','cloudy','some clouds','clear'];
+
+function wmoKey(c){
+  if (c === 0) return 'clear';
+  if (c === 1 || c === 2) return 'some clouds';
+  if (c === 71) return 'light snow';
+  if (c === 73 || c === 75 || c === 77) return 'snow';
+  if (c === 85 || c === 86) return 'snow shwrs';
+  if ((c >= 51 && c <= 67) || (c >= 80 && c <= 82) || c >= 95) return 'rain';
+  return 'cloudy';
+}
+function wmoPick(codes){
+  const keys = codes.map(wmoKey);
+  for (let i = 0; i < WX_ORDER.length; i++){ if (keys.indexOf(WX_ORDER[i]) >= 0) return WX_ORDER[i]; }
+  return 'cloudy';
+}
+function fromOpenMeteo(payload){
+  const locs = Array.isArray(payload) ? payload : ((payload && payload.locations) || []);
+  const out = {};
+  locs.forEach(function(loc){
+    const key = OM_ELEV[Math.round(loc.elevation)];
+    if (!key || !loc.hourly || !loc.hourly.time) return;
+    const h = loc.hourly;
+    let dates = (loc.daily && loc.daily.time) ? loc.daily.time : [];
+    if (!dates.length){
+      dates = [];
+      for (let i = 0; i < h.time.length; i++){
+        const dd = h.time[i].slice(0, 10);
+        if (dates.indexOf(dd) < 0) dates.push(dd);
+      }
+    }
+    const days = dates.map(function(date){
+      const ps = [];
+      [['AM',6,12],['PM',12,18],['N',18,24]].forEach(function(sl){
+        const T=[], A=[], R=[], S=[], W=[], F=[], C=[];
+        for (let i = 0; i < h.time.length; i++){
+          if (h.time[i].slice(0,10) !== date) continue;
+          const hh = parseInt(h.time[i].slice(11,13), 10);
+          if (hh < sl[1] || hh >= sl[2]) continue;
+          T.push(h.temperature_2m[i]);
+          A.push(h.apparent_temperature[i]);
+          R.push(h.relative_humidity_2m[i]);
+          S.push(h.snowfall[i] || 0);
+          W.push(h.wind_speed_10m[i] || 0);
+          F.push(h.freezing_level_height[i] || 0);
+          C.push(h.weather_code[i]);
+        }
+        if (!T.length) return;
+        const avg = function(arr){ return arr.reduce(function(a,b){ return a + b; }, 0) / arr.length; };
+        ps.push([sl[0], wmoPick(C), Math.round(Math.max.apply(null, T)), Math.round(Math.min.apply(null, T)),
+                 Math.round(avg(A)), Math.round(avg(R)), Math.round(S.reduce(function(a,b){ return a + b; }, 0) * 10) / 10,
+                 Math.round(Math.max.apply(null, W)), Math.max(0, Math.round(avg(F)))]);
+      });
+      return [date, ps, true];
+    }).filter(function(d){ return d[1].length; });
+    out[key] = {m: Math.round(loc.elevation), name: OM_NAME[key], days: days};
+  });
+  return out;
+}
+
+let LIVE = null;
+let LIVE_LABEL = '';
+let LIVE_SOURCE = '';
+let liveFetchedAt = 0;
+
+function applyLive(payload, fetchedAt, source){
+  const ds = fromOpenMeteo(payload);
+  if (!ds || !ds.mid || !ds.mid.days.length) return;
+  prepDataset(ds);
+  LIVE = ds;
+  LIVE_SOURCE = source || 'Open-Meteo';
+  const k = new Date((fetchedAt ? new Date(fetchedAt).getTime() : Date.now()) + 9 * 3600 * 1000);
+  LIVE_LABEL = String(k.getUTCHours()).padStart(2,'0') + ':' + String(k.getUTCMinutes()).padStart(2,'0') + ' 조회';
+  buildSignal();
+}
+
+function loadLiveWeather(force){
+  const now = Date.now();
+  if (!force && now - liveFetchedAt < 5 * 60 * 1000) return;
+  liveFetchedAt = now;
+  if (window.__SKI_WEB__){
+    fetch(OM_URL).then(function(r){ return r.ok ? r.json() : null; }).then(function(locs){
+      if (locs) applyLive(locs, null, 'Open-Meteo');
+    }).catch(function(){});
+  } else {
+    fetch('api/weather').then(function(r){ return r.ok ? r.json() : null; }).then(function(res){
+      if (res && res.ok) applyLive(res.locations || res.data || res, res.fetched_at || null, res.source || 'Open-Meteo');
+    }).catch(function(){});
+  }
 }
 
 document.querySelectorAll('.alt').forEach(function(b){
@@ -996,6 +1224,7 @@ const SEED = {
 const WEEK_BASE = new Date(2026, 11, 15);   /* 1주차 시작 = 예보 첫날(화) */
 let editD = null;
 let weekOff = null;            /* null = 이번 주(예보 첫날 기준), -1 = 지난 주, 1 = 다음 주 */
+let LIVE_RECORDS = (window.initialData && window.initialData.records) ? window.initialData.records : {};
 
 function weekStart(off){
   return new Date(WEEK_BASE.getFullYear(), WEEK_BASE.getMonth(), WEEK_BASE.getDate() + off * 7);
@@ -1009,7 +1238,8 @@ function isoOf(dt){
 }
 function roomGet(d){
   const v = localStorage.getItem(RS + d);
-  if (v === null || v === ''){                 /* 저장 안 한 날짜 = 출석부 기본값 */
+  if (v === null || v === ''){                 /* 저장 안 한 날짜 = 실시간 시트 우선, 없으면 출석부 기본값 */
+    if (LIVE_RECORDS[d] && LIVE_RECORDS[d].length) return LIVE_RECORDS[d].slice();
     return SEED[d] ? SEED[d].slice() : [];
   }
   if (v === ' ') return [];                    /* 사용자가 비운 날짜 */
@@ -1184,14 +1414,67 @@ function paintNext(){
   document.getElementById('cnt').textContent = ROWS.filter(function(r){ return !r.gap; }).length + '편';
 }
 
+let dayKey = isoOf(today);
+/* 슬로프 개장 일정 — 오늘(KST) 이후 신규 추가 개장 행만 표시, 지난 날짜는 자동으로 숨김 */
+function paintOpenPlan(){
+  const tk = isoOf(today);
+  const rows = document.querySelectorAll('.optable tbody tr[data-d]');
+  let shown = 0;
+  rows.forEach(function(tr){
+    const hide = tr.getAttribute('data-d') < tk;
+    tr.hidden = hide;
+    if (!hide) shown++;
+  });
+  const empty = document.getElementById('opempty');
+  if (empty){
+    empty.hidden = shown > 0;
+    if (shown === 0) empty.textContent = '오늘(' + md(today) + ') 기준 공식 공지에 남은 추가 개장 일정이 없어요. 새 일정이 발표되면 여기에 반영됩니다.';
+  }
+}
+/* 자정이 지나면(KST 날짜 변경) 롤링 7일·요가·시즌방의 '오늘' 표시를 자동으로 다시 그림 */
+function checkDayRollover(){
+  const d = kstToday(), k = isoOf(d);
+  if (k === dayKey) return;
+  const oldOff = weekOffNow();
+  today = d; dayKey = k;
+  if (weekOff === oldOff) weekOff = weekOffNow();
+  buildSignal();
+  paintOpenPlan();
+  buildYoga();
+  paintRoom();
+  loadLiveWeather(true);
+}
+
 buildSignal();
+paintOpenPlan();
 weekOff = weekOffNow();
 try { const w = parseInt(sessionStorage.getItem('ski.week'), 10); if (!isNaN(w) && Math.abs(w - weekOffNow()) < 9) weekOff = w; } catch (e) {}
 paintRoom();
 buildYoga();
 paintLive();
 paintNext();
-setInterval(function(){ paintNext(); paintLive(); }, 30000);
+setInterval(function(){ checkDayRollover(); paintNext(); paintLive(); }, 30000);
+loadLiveWeather(false);
+
+function refreshRoom(manual){
+  const btn = document.getElementById('roomSync');
+  if (manual && btn) btn.textContent = '불러오는 중…';
+  fetch('api/room').then(function(r){ return r.json(); }).then(function(res){
+    if (res && res.ok && res.records){
+      LIVE_RECORDS = res.records;
+      paintRoom();
+      if (manual && btn){ btn.textContent = '✓ 반영됨'; setTimeout(function(){ btn.textContent = '↻ 새로고침'; }, 1500); }
+    } else if (manual && btn){
+      btn.textContent = '↻ 새로고침';
+    }
+  }).catch(function(){
+    if (manual && btn) btn.textContent = '↻ 새로고침';
+  });
+}
+const syncBtn = document.getElementById('roomSync');
+if (syncBtn) syncBtn.addEventListener('click', function(){ refreshRoom(true); });
+document.addEventListener('visibilitychange', function(){ if (!document.hidden){ checkDayRollover(); loadLiveWeather(false); refreshRoom(false); } });
+refreshRoom(false);
 </script>
 <script>
 if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
