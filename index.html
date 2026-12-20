@@ -447,6 +447,7 @@
     color:var(--ink2);font-size:17px;line-height:1;font-weight:700;cursor:pointer;-webkit-appearance:none;
     display:grid;place-items:center;padding:0 0 2px}
   .wkn:active{transform:scale(.96)}
+  .wkn[hidden]{display:none}
   .wklbl{flex:1;min-width:0;display:flex;align-items:baseline;justify-content:center;gap:6px;white-space:nowrap}
   .wklbl b{font-family:var(--fn);font-size:14px;font-weight:600;letter-spacing:.03em;color:var(--ink)}
   .wklbl i{font-style:normal;font-size:10.5px;font-weight:800;color:var(--accent);background:var(--accent2);
@@ -630,9 +631,9 @@
     <h2 class="bt">🏠 시즌방<em id="roomSum">0명</em></h2>
     <div class="card">
       <div class="wk">
-        <button class="wkn" type="button" id="wkPrev" aria-label="이전 주">‹</button>
-        <span class="wklbl"><b id="wkRange">12.15~12.21</b><i id="wkTag">이번 주</i></span>
-        <button class="wkn" type="button" id="wkNext" aria-label="다음 주">›</button>
+        <button class="wkn" type="button" id="wkPrev" aria-label="이전 7일" hidden>‹</button>
+        <span class="wklbl"><b id="wkRange">12.21~12.27</b><i id="wkTag">오늘부터 7일</i></span>
+        <button class="wkn" type="button" id="wkNext" aria-label="다음 7일">›</button>
       </div>
       <div class="rlist" id="rlist"></div>
       <div class="rfoot">
@@ -1198,40 +1199,68 @@ document.querySelectorAll('.alt').forEach(function(b){
   });
 });
 
-/* ── 시즌방 주간 일정 (주 단위 · 날짜별 이름만) ─────────
-   기본값 = 시즌방 출석부(구글 스프레드시트 웹앱) 2026-12-17 17:55 기준
-   사용자가 고친 날짜만 localStorage 값이 이 기본값을 덮어씁니다. */
+/* ── 시즌방 일정 (오늘부터 7일 롤링 · 날짜별 이름만) ─────────
+   기본값 = 시즌방 출석부(구글 스프레드시트 웹앱 getData) 2026-12-21 00:45 KST 조회 기준
+   사용자가 고친 날짜만 localStorage 값이 이 기본값을 덮어씁니다.
+   표시 창 = KST 오늘 ~ 오늘+6 (지난 날짜는 자동으로 빠지고 자정이 지나면 다시 그림) */
 const RS = 'ski.room.d.';
 const SHEET_URL = 'https://script.google.com/macros/s/AKfycbzW8NTzjFClxBLWNn4u5XOF-Ivaep70RKp9WHemKSP6Hr7ZriLDfe-dZKSaQfu8CXGa/exec';
 const MEMBERS = ['황형섭','남기성','박형순','김찬','김연수','김동원','김현수','박연주','신효지','김해미','전혜진','최병덕','이현락'];
 const SEED = {
+  '2026-11-27': ['황형섭'],
+  '2026-11-28': ['황형섭','김해미'],
+  '2026-11-29': ['황형섭','김해미','김연수','최병덕','박연주'],
+  '2026-11-30': ['김해미','최병덕'],
+  '2026-12-01': ['최병덕'],
+  '2026-12-02': ['최병덕'],
+  '2026-12-03': ['최병덕','황형섭'],
+  '2026-12-04': ['황형섭','박연주','김찬','김연수'],
+  '2026-12-05': ['황형섭','박연주','김동원','신효지','김찬','김연수'],
+  '2026-12-06': ['황형섭','박연주','김찬'],
+  '2026-12-07': ['김찬'],
+  '2026-12-08': ['김찬'],
+  '2026-12-11': ['남기성','박연주','김찬','이현락','황형섭','김연수'],
+  '2026-12-12': ['남기성','황형섭','박연주','김찬','이현락','김해미','김연수'],
+  '2026-12-13': ['황형섭','박연주','김찬','이현락','김해미','김연수','최병덕'],
+  '2026-12-14': ['김찬','최병덕','김해미'],
   '2026-12-15': ['김찬','최병덕'],
   '2026-12-16': ['박형순','최병덕','김찬'],
   '2026-12-17': ['박형순','최병덕','황형섭','이현락'],
   '2026-12-18': ['남기성','황형섭','김찬','박연주','신효지'],
   '2026-12-19': ['남기성','황형섭','김찬','김해미','박연주','신효지'],
-  '2026-12-20': ['황형섭','김찬','박연주'],
+  '2026-12-20': ['김찬','박연주'],
   '2026-12-21': ['김해미'],
-  '2026-12-23': ['김찬'],
-  '2026-12-24': ['김찬','박연주'],
-  '2026-12-25': ['남기성','전혜진','김찬','김연수','박연주'],
-  '2026-12-26': ['남기성','전혜진','황형섭','김찬','김해미','김연수','박연주'],
-  '2026-12-27': ['황형섭','김찬','김해미','김연수','박연주'],
+  '2026-12-23': ['김찬','박형순'],
+  '2026-12-24': ['김찬','박연주','남기성','전혜진','이현락','박형순'],
+  '2026-12-25': ['남기성','전혜진','김찬','김연수','박연주','이현락','박형순'],
+  '2026-12-26': ['남기성','전혜진','황형섭','김찬','김해미','김연수','박연주','이현락'],
+  '2026-12-27': ['황형섭','김찬','김해미','김연수','박연주','이현락'],
   '2026-12-28': ['김찬','김해미'],
   '2026-12-29': ['김찬'],
-  '2026-12-31': ['김찬']
+  '2026-12-31': ['김찬','남기성','전혜진'],
+  '2027-01-01': ['남기성','전혜진'],
+  '2027-01-02': ['남기성','전혜진','황형섭','김해미'],
+  '2027-01-03': ['황형섭','김해미'],
+  '2027-01-04': ['김해미'],
+  '2027-01-09': ['김해미','황형섭'],
+  '2027-01-10': ['김해미','황형섭'],
+  '2027-01-11': ['김해미'],
+  '2027-01-16': ['김해미','황형섭'],
+  '2027-01-17': ['김해미','황형섭'],
+  '2027-01-18': ['김해미'],
+  '2027-01-23': ['김해미','황형섭'],
+  '2027-01-24': ['김해미','황형섭'],
+  '2027-01-25': ['김해미'],
+  '2027-01-30': ['김해미','황형섭'],
+  '2027-01-31': ['김해미','황형섭'],
+  '2027-02-01': ['김해미']
 };
-const WEEK_BASE = new Date(2026, 11, 15);   /* 1주차 시작 = 예보 첫날(화) */
 let editD = null;
-let weekOff = null;            /* null = 이번 주(예보 첫날 기준), -1 = 지난 주, 1 = 다음 주 */
+let weekOff = 0;               /* 0 = 오늘부터 7일(기본), 1 = 7일 뒤부터 7일 … 과거로는 가지 않음 */
 let LIVE_RECORDS = (window.initialData && window.initialData.records) ? window.initialData.records : {};
 
-function weekStart(off){
-  return new Date(WEEK_BASE.getFullYear(), WEEK_BASE.getMonth(), WEEK_BASE.getDate() + off * 7);
-}
-function weekOffNow(){
-  const a = new Date(today.getFullYear(), today.getMonth(), today.getDate());
-  return Math.floor((a.getTime() - WEEK_BASE.getTime()) / 86400000 / 7);
+function winStart(off){
+  return new Date(today.getFullYear(), today.getMonth(), today.getDate() + off * 7);
 }
 function isoOf(dt){
   return dt.getFullYear() + '-' + ('0' + (dt.getMonth() + 1)).slice(-2) + '-' + ('0' + dt.getDate()).slice(-2);
@@ -1245,16 +1274,14 @@ function roomGet(d){
   if (v === ' ') return [];                    /* 사용자가 비운 날짜 */
   return v.split(',').map(function(s){ return s.trim(); }).filter(Boolean);
 }
-function weekTag(off){
-  const diff = off - weekOffNow();
-  if (diff === 0) return '이번 주';
-  if (diff === -1) return '지난 주';
-  if (diff === 1) return '다음 주';
-  return diff > 0 ? diff + '주 뒤' : (-diff) + '주 전';
+function winTag(off){
+  if (off === 0) return '오늘부터 7일';
+  if (off === 1) return '7일 뒤';
+  return off + '주 뒤';
 }
 
 function paintRoom(){
-  const start = weekStart(weekOff);
+  const start = winStart(weekOff);
   const hint = document.getElementById('roomHint');
   let total = 0;
   const rows = [];
@@ -1276,7 +1303,11 @@ function paintRoom(){
   document.getElementById('rlist').innerHTML = rows.join('');
   const end = new Date(start.getFullYear(), start.getMonth(), start.getDate() + 6);
   document.getElementById('wkRange').textContent = md(start) + '~' + md(end);
-  document.getElementById('wkTag').textContent = weekTag(weekOff);
+  document.getElementById('wkTag').textContent = winTag(weekOff);
+  const prevBtn = document.getElementById('wkPrev');
+  if (prevBtn){ prevBtn.hidden = (weekOff <= 0); prevBtn.disabled = (weekOff <= 0); }
+  const nextBtn = document.getElementById('wkNext');
+  if (nextBtn){ nextBtn.setAttribute('aria-label', weekOff === 0 ? '다음 7일' : '그 다음 7일'); }
   document.getElementById('roomSum').textContent = total + '명';
   hint.textContent = '전체 ' + MEMBERS.length + '명 · 날짜를 눌러 이름을 고칠 수 있어요';
 
@@ -1285,8 +1316,7 @@ function paintRoom(){
 }
 
 function setWeek(off){
-  weekOff = off; editD = null;
-  try { sessionStorage.setItem('ski.week', String(off)); } catch (e) {}
+  weekOff = Math.max(0, off); editD = null;   /* 지난 날짜로는 돌아가지 않음 */
   paintRoom();
 }
 document.getElementById('wkPrev').addEventListener('click', function(){ setWeek(weekOff - 1); });
@@ -1435,9 +1465,7 @@ function paintOpenPlan(){
 function checkDayRollover(){
   const d = kstToday(), k = isoOf(d);
   if (k === dayKey) return;
-  const oldOff = weekOffNow();
   today = d; dayKey = k;
-  if (weekOff === oldOff) weekOff = weekOffNow();
   buildSignal();
   paintOpenPlan();
   buildYoga();
@@ -1447,8 +1475,7 @@ function checkDayRollover(){
 
 buildSignal();
 paintOpenPlan();
-weekOff = weekOffNow();
-try { const w = parseInt(sessionStorage.getItem('ski.week'), 10); if (!isNaN(w) && Math.abs(w - weekOffNow()) < 9) weekOff = w; } catch (e) {}
+weekOff = 0;                   /* 열 때는 항상 오늘(KST)부터 7일 */
 paintRoom();
 buildYoga();
 paintLive();
