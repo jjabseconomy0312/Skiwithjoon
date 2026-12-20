@@ -1485,6 +1485,12 @@ loadLiveWeather(false);
 
 function refreshRoom(manual){
   const btn = document.getElementById('roomSync');
+  if (window.__SKI_WEB__){
+    /* GitHub Pages 웹판은 백엔드가 없어 api/room을 부르지 않음 — 출석부 기본값·브라우저 저장값만 사용 */
+    paintRoom();
+    if (manual && btn){ btn.textContent = '✓ 반영됨'; setTimeout(function(){ btn.textContent = '↻ 새로고침'; }, 1500); }
+    return;
+  }
   if (manual && btn) btn.textContent = '불러오는 중…';
   fetch('api/room').then(function(r){ return r.json(); }).then(function(res){
     if (res && res.ok && res.records){
@@ -1501,7 +1507,7 @@ function refreshRoom(manual){
 const syncBtn = document.getElementById('roomSync');
 if (syncBtn) syncBtn.addEventListener('click', function(){ refreshRoom(true); });
 document.addEventListener('visibilitychange', function(){ if (!document.hidden){ checkDayRollover(); loadLiveWeather(false); refreshRoom(false); } });
-refreshRoom(false);
+if (!window.__SKI_WEB__) refreshRoom(false);   /* 웹판은 서버가 없으므로 호출하지 않음(404 콘솔 오류 방지) */
 </script>
 <script>
 if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {

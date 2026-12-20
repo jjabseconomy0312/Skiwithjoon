@@ -25,7 +25,7 @@
   웹판에서는 **페이지를 다시 여는 단추**입니다. 웹판도 **오늘부터 7일 롤링**으로,
   Snow-Forecast 발표분(12.20 20:00)을 기본으로 두고, 모자란 날짜는 Open-Meteo를 직접 불러 채웁니다(`window.__SKI_WEB__`).
   네트워크가 없으면 담긴 예보 중 오늘 이후 날짜만 보여 줍니다.
-- 서버가 없으므로 `api/...` 호출은 없습니다. **시즌방 이름만 이 브라우저의 `localStorage`(`ski.room.d.<날짜>`)** 에 저장되어
+- 서버가 없으므로 `api/...` 호출은 없습니다(웹판은 `api/room` 새로고침 호출을 건너뜁니다). **시즌방 이름만 이 브라우저의 `localStorage`(`ski.room.d.<날짜>`)** 에 저장되어
   그 기기에서만 남습니다(피클 앱의 시즌방과는 따로 저장됩니다).
 - 그 밖의 화면·문구·계산은 미니앱과 같습니다.
 
@@ -62,7 +62,7 @@ python3 build-web.py          # mini-apps/ski-season/index.html 을 읽어 index
 git add -A && git commit -m "예보 갱신" && git push
 ```
 
-> `sw.js`의 `CACHE` 이름(지금은 `ski-season-v9`)을 함께 올리면 확실히 새 판으로 바뀝니다.
+> `sw.js`의 `CACHE` 이름(지금은 `ski-season-v10`)을 함께 올리면 확실히 새 판으로 바뀝니다.
 
 ## GitHub Pages
 
