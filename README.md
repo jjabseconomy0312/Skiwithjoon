@@ -1,6 +1,7 @@
 # 스키 시즌 — 휘닉스 평창
 
 휘닉스 평창(호텔어라운드 평창) 스키 다닐 때 보는 한 화면입니다.
+맨 위 **휘닉스 평창** 제목 바로 옆에 **📹 CCTV 보기** 버튼이 있어 휘닉스 평창 공식 실시간 CCTV(현장 무비 스케치)를 새 창으로 엽니다.
 **오늘 날씨 · 오늘 설질 신호등 ‖ 7일 설질 주간(오늘부터 7일 롤링)**(Snow-Forecast.com + Open-Meteo, 1080/880/680m 고도 전환)을 좌우로 나란히 두고,
 그 아래 **시즌방 일정**(출석부 데이터 · 오늘부터 7일 롤링), 요가 시간표 · 식당 · **슬로프·정설 시간 + 슬로프 개장 일정 + CCTV 바로가기** · 셔틀 시간표를 담았습니다.
 피클 앱 안의 미니앱(`mini-apps/ski-season`)을 **서버 없이 열리는 웹판**으로 옮긴 것입니다.
@@ -45,7 +46,7 @@
    **현황표는 읽기 전용입니다.** 날짜를 눌러도 입력창이 뜨지 않고 이름을 고치거나 지울 수 없습니다(이전 버전이 남긴 `localStorage`의 `ski.room.d.<YYYY-MM-DD>` 값도 읽지 않음).
    이름이 길어 칸을 넘으면 잘리지 않고 줄바꿈(`white-space:normal;word-break:keep-all;overflow-wrap:anywhere`)으로 모두 보입니다. 이름이 없는 날은 `없음`으로 표시합니다.
    이름은 원본 시트에서 고치고, 카드 아래 **시트 열기** 링크는 구글 스프레드시트입니다.
-5. **CCTV 바로가기** — 05 슬로프 카드 안 `.cam` 블록의 링크 3개(휘닉스 공식 현장무비 · KoreaSnowWatch · Slopes cam).
+5. **CCTV 바로가기** — 맨 위 제목 옆 `.cctv` 버튼(휘닉스 공식 현장무비 `phoenixhnr.co.kr/page/pyeongchang/guide/operation/sketchMovie` 새 창)과, 05 슬로프 카드 안 `.cam` 블록의 링크 3개(휘닉스 공식 현장무비 · KoreaSnowWatch · Slopes cam).
 6. **셔틀 시간표** — `const ROWS = [ ... ]` (`h` 호텔 출발 · `s` 스키장 출발 · `we` 금·토만 운행)
 7. **요가 시간표** — `const YOGA = {5:[...], 6:[...], 0:[...]}`
 8. **슬로프·정설 시간**(05) — HTML에 직접 적혀 있습니다. 시간 칸(`.times`)·슬로프 4줄(`.slope`)·
@@ -61,7 +62,7 @@ python3 build-web.py          # mini-apps/ski-season/index.html 을 읽어 index
 git add -A && git commit -m "예보 갱신" && git push
 ```
 
-> `sw.js`의 `CACHE` 이름(지금은 `ski-season-v12`)을 함께 올리면 확실히 새 판으로 바뀝니다.
+> `sw.js`의 `CACHE` 이름(지금은 `ski-season-v13`)을 함께 올리면 확실히 새 판으로 바뀝니다.
 
 ## GitHub Pages
 
