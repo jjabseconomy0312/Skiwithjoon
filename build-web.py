@@ -6,7 +6,7 @@
   2) 피클 전용 `prompt:` 새로고침 링크 → 페이지를 다시 여는 단추
   3) 아래쪽에 웹판 안내 한 줄
   4) 서비스 워커(sw.js) 등록
-(시즌방 주간 이름은 브라우저 localStorage 에 저장되므로 웹판에서는 그 브라우저에만 남습니다.)
+(시즌방 주간 이름은 보기 전용이라 웹판에서도 브라우저에 저장하지 않습니다.)
 
 사용법:
     python3 build-web.py                       # 이 파일 옆에 index.html을 씁니다
@@ -39,7 +39,7 @@ RELOAD_BUTTON = """    <button class="rf" type="button" onclick="location.reload
       새로고침
     </button>"""
 
-FOOT_ADD = """<br>설질 지수는 위 지표를 합산한 참고값<br><span class="webnote">Snow-Forecast 12.20 20:00 발표 + 모자란 날은 Open-Meteo 자동 갱신 · 시즌방 이름은 이 브라우저에만 저장됩니다.</span></p>"""
+FOOT_ADD = """<br>설질 지수는 위 지표를 합산한 참고값<br><span class="webnote">Snow-Forecast 12.20 20:00 발표 + 모자란 날은 Open-Meteo 자동 갱신 · 시즌방 현황은 보기 전용입니다.</span></p>"""
 
 CSS_ADD = """  button.rf{font-family:var(--ff);cursor:pointer;-webkit-appearance:none}
   button.rf:active{transform:scale(.97)}
