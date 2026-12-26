@@ -25,7 +25,7 @@ CANDIDATES = [
 
 HEAD_ADD = """<title>스키 시즌</title>
 <meta name="robots" content="noindex, nofollow">
-<meta name="description" content="휘닉스 평창 스키 시즌 — Snow-Forecast·Open-Meteo 고도별(1080·880·680m) 설질 지수, 슬로프 개장 일정, 시즌방 주간 일정, 셔틀·요가 시간표">
+<meta name="description" content="휘닉스 평창 스키 시즌 — Snow-Forecast·Open-Meteo 고도별(1080·880·680m) 설질 지수, 슬로프 개장 일정, 시즌방 주간 일정, 셔틀·요가·필라테스 시간표">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">

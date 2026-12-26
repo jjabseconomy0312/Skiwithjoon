@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#0B2033">
 <title>스키 시즌</title>
 <meta name="robots" content="noindex, nofollow">
-<meta name="description" content="휘닉스 평창 스키 시즌 — Snow-Forecast·Open-Meteo 고도별(1080·880·680m) 설질 지수, 슬로프 개장 일정, 시즌방 주간 일정, 셔틀·요가 시간표">
+<meta name="description" content="휘닉스 평창 스키 시즌 — Snow-Forecast·Open-Meteo 고도별(1080·880·680m) 설질 지수, 슬로프 개장 일정, 시즌방 주간 일정, 셔틀·요가·필라테스 시간표">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -280,6 +280,19 @@
   .note .g{background:var(--good)} .note .o{background:var(--ok)} .note .w{background:var(--warn)}
   .note .nrule{display:block;margin-top:6px;color:var(--ink3);line-height:1.6}
   .note .nrule b{color:var(--ink2);font-weight:800}
+
+  /* ── 03 요가 · 필라테스 ─────────────────── */
+  .wel{padding:0 0 2px}
+  .wel + .wel{border-top:1px solid var(--line2);margin-top:2px}
+  .welh{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;padding:12px 14px 2px}
+  .welh b{font-size:13.5px;font-weight:800;color:var(--ink);letter-spacing:0}
+  .welh i{font-style:normal;font-size:11px;font-weight:600;color:var(--ink3);letter-spacing:0;word-break:keep-all}
+  .welh .wcap{margin-left:auto;font-size:10.5px;font-weight:800;color:var(--accent);background:var(--accent2);border-radius:999px;padding:1px 7px;white-space:nowrap;letter-spacing:0}
+  .welnav{margin:0;padding:3px 14px 6px;font-size:11px;font-weight:600;color:var(--ink2);line-height:1.45;letter-spacing:0;word-break:keep-all}
+  .welnav b{font-weight:800;color:var(--ink)}
+  .welex{margin:0;padding:0 14px 10px;font-size:10.5px;line-height:1.5;color:var(--ink3);letter-spacing:0;word-break:keep-all}
+  .welex:empty{display:none}
+  .welex b{font-weight:800;color:var(--ink2)}
 
   /* ── 03 list rows ─────────────────────── */
   .rows{padding:2px 14px}
@@ -687,22 +700,39 @@
     </div>
   </section>
 
-  <!-- 03 요가 -->
+  <!-- 03 요가 · 필라테스 -->
   <section class="blk">
-    <h2 class="bt"><span class="n">03</span>요가<em>L층 웰니스룸 · 무료 60분</em></h2>
+    <h2 class="bt"><span class="n">03</span>요가 · 필라테스<em>무료 60분 · 12·1월</em></h2>
     <div class="card">
-      <div class="rows" id="yoga"></div>
+      <div class="wel">
+        <div class="welh"><b>요가</b><i>L층 라도니스 1호 “웰니스룸”</i><span class="wcap">최대 10자리</span></div>
+        <div class="rows" id="yoga"></div>
+        <p class="welnav">오전 <b>모닝리셋요가</b> · 오후 <b>바디리셋요가</b></p>
+        <p class="welex" id="yogaEx"></p>
+      </div>
+      <div class="wel">
+        <div class="welh"><b>필라테스</b><i>L층 라도니스 2호 “세레니티 룸”</i><span class="wcap">최대 5자리</span></div>
+        <div class="rows" id="pilates"></div>
+        <p class="welnav">레더 바렐 초심자 클래스 · 오전 타임은 프론트에 짐 보관</p>
+        <p class="welex" id="pilEx"></p>
+      </div>
       <div class="ylinks">
-        <a class="lnk p" href="https://m.site.naver.com/26CLG">
+        <a class="lnk p" href="https://whattime.co.kr/yoga/around">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.6"/><path d="M3.5 9.6h17M8 3.2v3.6M16 3.2v3.6"/></svg>
-          예약하기
+          요가 예약
         </a>
-        <a class="lnk" href="tel:07086862985">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6.6 3.5h2.9l1.4 4-2 1.4a12 12 0 0 0 6.2 6.2l1.4-2 4 1.4v2.9c0 1.1-.9 2-2 2A15.6 15.6 0 0 1 4.6 5.5c0-1.1.9-2 2-2Z"/></svg>
-          070-8686-2985
+        <a class="lnk p" href="https://whattime.co.kr/yoga/around2">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.6"/><path d="M3.5 9.6h17M8 3.2v3.6M16 3.2v3.6"/></svg>
+          필라테스 예약
         </a>
       </div>
-      <p class="fine">현장 배너 시간(07:00~08:30 · 19:30~21:00)과 달라요. 예약 달력 시간으로 가세요.</p>
+      <div class="ylinks">
+        <a class="lnk" href="tel:0338328088">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6.6 3.5h2.9l1.4 4-2 1.4a12 12 0 0 0 6.2 6.2l1.4-2 4 1.4v2.9c0 1.1-.9 2-2 2A15.6 15.6 0 0 1 4.6 5.5c0-1.1.9-2 2-2Z"/></svg>
+          문의 033-832-8088
+        </a>
+      </div>
+      <p class="fine">예약 달력(2026.12.26 토 19:00) 기준 · 12·1월 무료 60분 이벤트. 가벼운 옷차림 · 남녀노소 참여 가능 · 식사·과식은 피하고, 참석이 어려우면 미리 취소해 주세요. 자리가 차면 그 타임은 달력에서 사라져요. 예약·운영 문의 070-8686-2985(카이코어).</p>
     </div>
   </section>
 
@@ -728,39 +758,39 @@
 
   <!-- 05 슬로프 · 정설 -->
   <section class="blk">
-    <h2 class="bt"><span class="n">05</span>슬로프<em>5면 운영중 / 전체 18면</em></h2>
+    <h2 class="bt"><span class="n">05</span>슬로프<em>6면 운영중 / 전체 18면</em></h2>
     <div class="card">
       <div class="times">
         <div class="tt"><div class="k">주간</div><div class="v">09:00–16:00</div></div>
         <div class="tt sum"><div class="k">정설</div><div class="v">16:00–18:00</div><div class="sub">리프트 멈춤</div></div>
         <div class="tt"><div class="k">야간</div><div class="v">18:00–22:00</div></div>
       </div>
-      <div class="slopes-h"><span class="dot" aria-hidden="true"></span>지금 열린 슬로프<em>2026.12.24(목) 08:10 기준</em></div>
+      <div class="slopes-h"><span class="dot" aria-hidden="true"></span>지금 열린 슬로프<em>2026.12.26(토) 19:00 기준</em></div>
       <div class="slope"><span class="sn"><b>스패로우</b><i>초급 · 978m · 주·야</i></span><span class="st open">운영중</span></div>
-      <div class="slope"><span class="sn"><b>펭귄</b><i>초급 · 665m · 주·야</i></span><span class="st open">운영중</span></div>
-      <div class="slope"><span class="sn"><b>호크</b><i>중급 · 643m · 주·야</i></span><span class="st open">운영중</span></div>
+      <div class="slope"><span class="sn"><b>펭귄</b><i>초급 · 665m · 주·야·심야</i></span><span class="st open">운영중</span></div>
+      <div class="slope"><span class="sn"><b>파노라마</b><i>중급 · 1,450m · 주 ~15:50 · 야 ~21:50</i></span><span class="st open">운영중</span></div>
+      <div class="slope"><span class="sn"><b>호크</b><i>중급 · 643m · 주·야·심야</i></span><span class="st open">운영중</span></div>
       <div class="slope"><span class="sn"><b>챔피온</b><i>상급 · 960m · 야간 ~21:50</i></span><span class="st open">운영중</span></div>
-      <div class="slope"><span class="sn"><b>환타지</b><i>상급 · 503m · 야간 ~21:50</i></span><span class="st open">운영중</span></div>
+      <div class="slope"><span class="sn"><b>환타지</b><i>상급 · 503m · 주 ~15:50 · 야 ~21:50</i></span><span class="st open">운영중</span></div>
       <div class="slope"><span class="sn"><b>도도</b><i>초급 · 350m</i></span><span class="st dim">강습전용</span></div>
-      <p class="lift"><b>리프트 6기</b> 펭귄 · 스패로우 · 호크 (주·야)<br>이글 ~15:50 / ~21:50 · 콘돌 ~15:50 / ~21:50<br>곤돌라 ~15:40 / ~21:40<br><em>정설 16:00~18:00에는 슬로프를 정비하고 리프트가 서지 않아요. 기준 2026-12-24(목) 08:10 · 휘닉스 스노우파크 공식 실시간</em></p>
+      <p class="lift"><b>리프트 6기</b> 펭귄 · 스패로우 · 호크 · 이글 · 콘돌 · 곤돌라<br>펭귄 · 스패로우 · 호크 09:00–16:00 / 18:00–22:00 (금·토 심야 ~23:40)<br>이글 · 콘돌 ~15:50 / ~21:50 · 곤돌라 ~15:40 / ~21:40<br><em>정설 16:00~18:00에는 슬로프를 정비하고 리프트가 서지 않아요. 기준 2026-12-26(토) 19:00 · 휘닉스 스노우파크 공식 실시간</em></p>
 
       <div class="openplan">
         <h3 class="oph">📅 추가 개장 예정<em>오늘 이후</em></h3>
         <table class="optable" aria-label="오늘 이후 슬로프 추가 개장 일정">
           <thead><tr><th>날짜</th><th>추가 개장 슬로프</th></tr></thead>
           <tbody>
-            <tr data-d="2026-12-26"><td class="od">12.26<i>(토)</i></td><td><span class="new">파노라마</span></td></tr>
-            <tr data-d="2026-12-31"><td class="od">12.31<i>(목)</i></td><td><span class="new">디지 · 파라다이스</span></td></tr>
-            <tr data-d="2027-01-09"><td class="od">01.09<i>(토)</i></td><td><span class="new">호크2 · 익스트림 파크</span></td></tr>
-            <tr data-d="2027-01-16"><td class="od">01.16<i>(토)</i></td><td><span class="new">키위 · SS · 듀크 · 마스터즈</span><span class="note">리프트 팔콘 추가</span></td></tr>
-            <tr data-d="2027-01-23"><td class="od">01.23<i>(토)</i></td><td><span class="new">모글 · 밸리</span></td></tr>
-            <tr data-d="2027-01-30"><td class="od">01.30<i>(토)</i></td><td><span class="new">하프파이프</span></td></tr>
+            <tr data-d="2027-01-01"><td class="od">01.01<i>(금)</i></td><td><span class="new">파라다이스</span></td></tr>
+            <tr data-d="2027-01-02"><td class="od">01.02<i>(토)</i></td><td><span class="new">슬로프스타일 · 호크2</span><span class="note">리프트 팔콘 추가</span></td></tr>
+            <tr data-d="2027-01-08"><td class="od">01.08<i>(금)</i></td><td><span class="new">키위 · 마스터즈</span></td></tr>
+            <tr data-d="2027-01-15"><td class="od">01.15<i>(금)</i></td><td><span class="new">디지 · 듀크 · 익스트림 파크</span></td></tr>
+            <tr data-d="2027-01-22"><td class="od">01.22<i>(금)</i></td><td><span class="new">모글 · 밸리 · 하프파이프</span></td></tr>
           </tbody>
         </table>
         <p class="opempty" id="opempty" hidden></p>
         <p class="opleg"><span class="new">빨간 밑줄</span> = 추가 개장</p>
         <p class="opcall"><b>2026.12.21 현장 안내</b>이상 기후로 뒤늦게 몰아서 제설하다 보니 전력 사용 피크에 걸려 전국 스키장이 제설기를 제한적으로 가동 중 (2026-12-21 현장 안내 반영 · 기상/전력 사정에 따라 변동 가능)</p>
-        <p class="opsrc">출처: 휘닉스 평창 공식 실시간 슬로프/리프트 현황(phoenixhnr.co.kr/static/pyeongchang/snowpark/slope-lift, 2026-12-24 08:10 확인). 추가 개장 일정은 공식 공지 「26/27 휘닉스 스노우 파크 운영 시간 및 슬로프/리프트 운영 안내」(phoenixhnr.co.kr/page/customer/notice/14515) 기준. 이미 개장한 슬로프와 지난 날짜는 빼고 오늘 이후 추가 개장분만 보여요. 기상·현장 상황에 따라 변경될 수 있고, 도도는 펭귄 개장으로 강습 전용. 심야는 12.25(금)~ 금·토 22:00~23:40 호크 · 펭귄(12.31 제외).</p>
+        <p class="opsrc">출처: 휘닉스 평창 공식 실시간 슬로프/리프트 현황(phoenixhnr.co.kr/static/pyeongchang/snowpark/slope-lift, 2026-12-26 19:00 확인). 추가 개장 일정은 공식 공지 「26/27 휘닉스 스노우 파크 운영 시간 및 슬로프/리프트 운영 안내」(phoenixhnr.co.kr/page/customer/notice/14515) 기준. 이미 개장한 슬로프와 지난 날짜는 빼고 오늘 이후 추가 개장분만 보여요. 기상·현장 상황에 따라 변경될 수 있고, 도도는 펭귄 개장으로 강습 전용. 심야는 12.25(금)~ 금·토 22:00~23:40 호크 · 펭귄(12.31 제외).</p>
       </div>
 
       <div class="cam">
@@ -1403,18 +1433,53 @@ function setWeek(off){
 document.getElementById('wkPrev').addEventListener('click', function(){ setWeek(weekOff - 1); });
 document.getElementById('wkNext').addEventListener('click', function(){ setWeek(weekOff + 1); });
 
-/* ── 03 요가 ─────────────────────────────── */
-const YOGA = {5:['17:00'], 6:['08:00','09:15','17:00','18:15'], 0:['08:00','09:15']};
-function buildYoga(){
-  const dow = today.getDay();
-  document.getElementById('yoga').innerHTML = [5,6,0].map(function(d){
-    const on = (d === dow);
-    return '<div class="trow' + (on ? ' on' : '') + '">'
-      + '<span class="rk">' + '일월화수목금토'[d] + '</span>'
-      + '<span class="rv">' + YOGA[d].join(' · ') + '</span>'
-      + (on ? '<span class="tagp">오늘</span>' : '')
+/* ── 03 요가 · 필라테스 ───────────────────────
+   시간표: 2027년 1월 예약 달력에서 확인한 금·토·일 정기 패턴 +
+   연말(12/27~1/1)은 날짜별 예외 시간표. (2026-12-26 19:00 KST 기준) */
+const YOGA_WK = {5:['17:00'], 6:['08:00','09:15','17:00','18:15'], 0:['08:00','09:15']};
+const YOGA_EX = {
+  '2026-12-27':['17:00','18:15'],
+  '2026-12-29':['08:00','09:15'],
+  '2026-12-31':['08:00','09:15','17:00','18:15'],
+  '2027-01-01':['08:00','09:15','17:00']
+};
+const PIL_WK = {5:['18:00','19:00'], 6:['10:15','19:15','20:15'], 0:['10:15']};
+const PIL_EX = {
+  '2026-12-27':['10:15','19:15','20:15'],
+  '2026-12-28':['08:00','09:00','18:00','19:00'],
+  '2026-12-29':['18:00','19:00'],
+  '2026-12-31':['10:15','19:15','20:15'],
+  '2027-01-01':['10:15','18:00','19:00']
+};
+function welRows(wk, ex){
+  const dow = today.getDay(), k = isoOf(today), out = [];
+  if (ex[k] && !wk.hasOwnProperty(dow)) out.push([dow, ex[k], true]);
+  [5,6,0].forEach(function(d){
+    const on = (d === dow), times = (on && ex[k]) ? ex[k] : wk[d];
+    out.push([d, times, on]);
+  });
+  return out.map(function(r){
+    return '<div class="trow' + (r[2] ? ' on' : '') + '">'
+      + '<span class="rk">' + WD[r[0]] + '</span>'
+      + '<span class="rv">' + r[1].join(' · ') + '</span>'
+      + (r[2] ? '<span class="tagp">오늘</span>' : '')
       + '</div>';
   }).join('');
+}
+function welExText(ex){
+  const k = isoOf(today);
+  const parts = Object.keys(ex).sort().filter(function(d){ return d >= k; }).map(function(d){
+    const dt = new Date(d + 'T00:00:00Z');
+    return (dt.getUTCMonth()+1) + '.' + dt.getUTCDate() + '(' + WD[dt.getUTCDay()] + ') ' + ex[d].join('·');
+  });
+  return parts.length ? '<b>연말 예외</b> ' + parts.join(' / ') : '';
+}
+function buildYoga(){
+  if (!document.getElementById('yoga')) return;
+  document.getElementById('yoga').innerHTML = welRows(YOGA_WK, YOGA_EX);
+  document.getElementById('pilates').innerHTML = welRows(PIL_WK, PIL_EX);
+  document.getElementById('yogaEx').innerHTML = welExText(YOGA_EX);
+  document.getElementById('pilEx').innerHTML = welExText(PIL_EX);
 }
 
 /* ── 04 식당 ─────────────────────────────── */
